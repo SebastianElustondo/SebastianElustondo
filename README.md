@@ -16,10 +16,10 @@ Backend-leaning full-stack: Node.js, TypeScript and PostgreSQL on AWS, with a fo
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/placard-live-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/placard-live-light.svg"><img src="assets/placard-live-dark.svg" width="100%" alt="Live: five lit windows, one per product"></picture>
 
-Each card is a window from the building above: a product I designed, built and still run.
+Each card is a window from the building above: a product I designed and built.
 
 <p align="center">
-<a href="https://portal.quovra.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-quovra-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-quovra-light.svg"><img src="assets/card-quovra-dark.svg" width="49.4%" alt="Quovra Platform: multi-tenant SaaS for local businesses. 6 modules live, tenant isolation enforced in the database."></picture></a>
+<a href="https://sebastian.quovra.com/#quovra"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-quovra-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-quovra-light.svg"><img src="assets/card-quovra-dark.svg" width="49.4%" alt="Quovra Platform: multi-tenant SaaS for local businesses. 6 modules built, tenant isolation enforced in the database. Handed over in 2026."></picture></a>
 <a href="https://reachrapp.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-reachr-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/card-reachr-light.svg"><img src="assets/card-reachr-dark.svg" width="49.4%" alt="Reachr: CRM for leads and collections. 9 phases in production, reminders write themselves."></picture></a>
 </p>
 <p align="center">

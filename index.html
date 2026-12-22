@@ -1620,10 +1620,14 @@ html.cv .w-reachr .facts{grid-column:1;grid-row:auto;width:auto;max-width:760px;
   }
   function at(v) { return Math.min(v - OPEN, HOURS - 0.05); }
   function load(v) {
+    if (v.error) { v.load(); return; }
     if (v.src) return;
+    var tries = 0;
     v.src = v.getAttribute(view.clientWidth > 700 ? 'data-src' : 'data-small');
     v.addEventListener('loadedmetadata', function () { v.currentTime = at(+range.value); });
     v.addEventListener('canplay', play);
+    /* a dropped connection leaves the poster up: try again on its own, and once more on the next touch */
+    v.addEventListener('error', function () { if (tries++ < 4) setTimeout(function () { if (v.error) v.load(); }, 800 * tries); });
     v.addEventListener('seeked', function () {
       if (v === film) { sun.classList.toggle('on', true); wet.classList.toggle('on', v === wet); }
       if (want !== null && v === film) { var t = want; want = null; v.currentTime = t; }

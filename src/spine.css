@@ -36,6 +36,7 @@ a{color:inherit}
 .sign{background:transparent;border:2px solid var(--sign);color:var(--sign);padding:7px 12px 6px;border-radius:2px;cursor:pointer;font-size:14px;line-height:1;text-shadow:0 0 12px var(--lamp-glow);box-shadow:0 0 18px -4px var(--lamp-glow),inset 0 0 10px -6px var(--lamp-glow);transition:box-shadow .2s,color .2s}
 .sign:hover{color:#FFF3DA;box-shadow:0 0 26px -2px var(--lamp-glow),inset 0 0 14px -6px var(--lamp-glow)}
 html[data-state="day"] .sign{text-shadow:none;box-shadow:none}
+html[data-state="day"] .sign:hover{color:#FFF3DA;background:var(--sign)}
 .sign .when-cv{display:none}
 html.cv .sign .when-play{display:none}
 html.cv .sign .when-cv{display:inline}

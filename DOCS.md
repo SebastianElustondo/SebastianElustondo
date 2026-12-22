@@ -84,4 +84,3 @@ Recursos externos: Google Fonts, el beacon de Cloudflare Web Analytics (sitio `s
 ## Pendientes
 
 - [ ] Reachr: la app está caída (su base de Supabase ya no existe). El mundo quedó sin link hasta decidir si vuelve.
-- [ ] Confirmar fechas de Kleva (el PDF dice "Jun 2026 - Present" y dos entradas con el mismo mes).

@@ -3,15 +3,19 @@
 Run from the repo root: python3 scripts/banner.py"""
 import random
 
-from nightshift import (FONT_BODY, FONT_DISP, FONT_MONO, PALETTES, WINDOWS, dark_window, defs,
+import base64
+import pathlib
+
+from nightshift import (ROOT, FONT_BODY, FONT_DISP, FONT_MONO, PALETTES, WINDOWS, dark_window, defs,
                         esc, style, window_svg, write)
 
-W, H = 1200, 470
+W, H = 1200, 640
 BX, BW = 736, 340            # main building
 COLS, FLOORS = 5, 6
 WW, WH = 44, 48              # window size
 PITCH_X, PITCH_Y = 64, 62
-TOP = 76                     # y of floor 6
+TOP = 218                    # y of floor 6, under the glazed 7th
+PENT_H = 128
 GROUND = TOP + (FLOORS - 1) * PITCH_Y          # y of floor 1 (ground floor)
 STREET = GROUND + WH + 14                      # sidewalk starts here
 
@@ -53,18 +57,35 @@ def neighbour(x, w, top, p, seed, lit_boost, gid):
     return "".join(out)
 
 
+ROOF = TOP - 24 - PENT_H - 14
+
+
+def penthouse(p, gid, theme):
+    """The 7th floor: the real restaurant from Oliva behind one wide pane of glass."""
+    img = ROOT / "public" / "img" / ("atico-noche.webp" if theme == "dark" else "atico-dia.webp")
+    data = base64.b64encode(img.read_bytes()).decode()
+    x, y, w = BX + 22, ROOF + 14, BW - 44
+    bars = "".join(f'<line x1="{x + w * k / 3:.1f}" y1="{y}" x2="{x + w * k / 3:.1f}" y2="{y + PENT_H}" stroke="{p["frame"]}" stroke-width="2" opacity=".55"/>' for k in (1, 2))
+    op = round(0.55 * p["lit_boost"], 2)
+    return (f'<rect x="{x - 12}" y="{y - 12}" width="{w + 24}" height="{PENT_H + 24}" fill="#ffc46b" opacity="{op}" style="--o:{op}" class="glow" filter="url(#{gid}-blur)"/>'
+            f'<svg x="{x}" y="{y}" width="{w}" height="{PENT_H}" viewBox="0 0 {w} {PENT_H}" preserveAspectRatio="xMidYMid slice">'
+            f'<image href="data:image/webp;base64,{data}" x="0" y="{(PENT_H - w / 2) / 2:.1f}" width="{w}" height="{w / 2}"/></svg>'
+            f'{bars}<rect x="{x}" y="{y}" width="{w}" height="{PENT_H}" fill="none" stroke="{p["frame"]}" stroke-width="4"/>')
+
+
 def building(p, gid, theme):
     lb = p["lit_boost"]
     out = [
-        f'<rect x="{BX}" y="{TOP - 24}" width="{BW}" height="{STREET - TOP + 24}" fill="url(#{gid}-plaster)"/>',
-        f'<rect x="{BX - 8}" y="{TOP - 32}" width="{BW + 16}" height="10" fill="{p["slab"]}"/>',
+        f'<rect x="{BX}" y="{ROOF}" width="{BW}" height="{STREET - ROOF}" fill="url(#{gid}-plaster)"/>',
+        f'<rect x="{BX - 8}" y="{ROOF - 8}" width="{BW + 16}" height="10" fill="{p["slab"]}"/>',
+        penthouse(p, gid, theme),
         # water tank + antenna on the roof
-        f'<rect x="{BX + 130}" y="{TOP - 68}" width="30" height="36" fill="{p["slab"]}"/>'
-        f'<rect x="{BX + 124}" y="{TOP - 72}" width="42" height="6" fill="{p["frame"]}"/>'
-        f'<line x1="{BX + 60}" y1="{TOP - 32}" x2="{BX + 60}" y2="{TOP - 96}" stroke="{p["frame"]}" stroke-width="3"/>'
-        f'<circle cx="{BX + 60}" cy="{TOP - 98}" r="3" fill="{p["lamp"]}"/>',
+        f'<rect x="{BX + 130}" y="{ROOF - 44}" width="30" height="36" fill="{p["slab"]}"/>'
+        f'<rect x="{BX + 124}" y="{ROOF - 48}" width="42" height="6" fill="{p["frame"]}"/>'
+        f'<line x1="{BX + 60}" y1="{ROOF - 8}" x2="{BX + 60}" y2="{ROOF - 40}" stroke="{p["frame"]}" stroke-width="3"/>'
+        f'<circle cx="{BX + 60}" cy="{ROOF - 42}" r="3" fill="{p["lamp"]}"/>',
     ]
-    by_pos = {(w["floor"], w["col"]): k for k, w in WINDOWS.items() if w["floor"]}
+    by_pos = {(w["floor"], w["col"]): k for k, w in WINDOWS.items() if w["floor"] and w["col"] is not None}
     for f in range(FLOORS, 0, -1):
         y = TOP + (FLOORS - f) * PITCH_Y
         # a thin slab between floors
@@ -100,30 +121,30 @@ def street(p, gid):
 def text(p, theme):
     ink, dim, sign = p["ink"], p["dim"], p["sign"]
     who = ["Six years on production platforms (Mercado Libre, Conekta, Spin, Kleva):",
-           "Node, TypeScript, multi-tenant PostgreSQL, AWS, payments. That's daytime.",
-           "After dark I design, build and run complete products alone."]
+           "Node, TypeScript, multi-tenant PostgreSQL, AWS, payments.",
+           "After hours I design and ship complete products of my own."]
     lines = "".join(f'<tspan x="64" dy="{"0" if i == 0 else "24"}">{esc(l)}</tspan>' for i, l in enumerate(who))
     return f"""
   <g>
-    <text x="64" y="150" font-family="{FONT_DISP}" font-size="52" fill="{ink}" letter-spacing="-.5">Sebastián Elustondo</text>
-    <text x="64" y="192" font-family="{FONT_BODY}" font-size="19" fill="{ink}">Software engineer, Buenos Aires. <tspan font-style="italic" fill="{dim}">Days at the day job, nights on my own products.</tspan></text>
-    <text x="64" y="240" font-family="{FONT_BODY}" font-size="15.5" fill="{dim}">{lines}</text>
-    <text x="64" y="336" font-family="{FONT_MONO}" font-size="30" font-weight="600" fill="{sign}" letter-spacing="-.5">GMT-3</text>
-    <text x="160" y="336" font-family="{FONT_BODY}" font-size="14" fill="{dim}">Buenos Aires · full overlap with US hours</text>
-    <text x="64" y="386" font-family="{FONT_BODY}" font-size="15" fill="{ink}">Five windows are lit. Each one is a product I built and still run.</text>
-    <text x="64" y="410" font-family="{FONT_BODY}" font-size="15" fill="{dim}">Play them at <tspan fill="{sign}">sebastian.quovra.com</tspan></text>
+    <text x="64" y="184" font-family="{FONT_DISP}" font-size="52" fill="{ink}" letter-spacing="-.5">Sebastián Elustondo</text>
+    <text x="64" y="226" font-family="{FONT_BODY}" font-size="19" fill="{ink}">Software engineer and tech lead, Buenos Aires.</text>
+    <text x="64" y="274" font-family="{FONT_BODY}" font-size="15.5" fill="{dim}">{lines}</text>
+    <text x="64" y="370" font-family="{FONT_MONO}" font-size="30" font-weight="600" fill="{sign}" letter-spacing="-.5">GMT-3</text>
+    <text x="160" y="370" font-family="{FONT_BODY}" font-size="14" fill="{dim}">Buenos Aires · full overlap with US hours</text>
+    <text x="64" y="420" font-family="{FONT_BODY}" font-size="15" fill="{ink}">Seven windows are lit. Each one is a product I built.</text>
+    <text x="64" y="444" font-family="{FONT_BODY}" font-size="15" fill="{dim}">Play them at <tspan fill="{sign}">sebastian.quovra.com</tspan></text>
   </g>"""
 
 
 def banner(theme):
     p = PALETTES[theme]
     gid = f"b{theme[0]}"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Sebastián Elustondo. Software engineer, Buenos Aires. A building at night with five lit windows, one per product.">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Sebastián Elustondo. Software engineer, Buenos Aires. A building at night with seven lit windows, one per product. The top floor is a restaurant full of people.">
   {style()}{defs(gid, p)}
   <rect width="{W}" height="{H}" fill="url(#{gid}-sky)"/>
   {stars(p, gid)}{moon(p, gid)}
-  {neighbour(624, 100, 170, p, 7, p["lit_boost"], gid)}
-  {neighbour(1088, 104, 120, p, 11, p["lit_boost"], gid)}
+  {neighbour(624, 100, 260, p, 7, p["lit_boost"], gid)}
+  {neighbour(1088, 104, 210, p, 11, p["lit_boost"], gid)}
   {building(p, gid, theme)}
   {street(p, gid)}
   {text(p, theme)}

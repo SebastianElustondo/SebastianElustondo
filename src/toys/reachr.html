@@ -64,13 +64,13 @@
   <button type="button" class="peek">Show me how it's built</button>
   <aside class="facts" hidden>
     <h2 id="reachr-title">Reachr<span class="dot">.</span></h2>
-    <p>From lead to client, from client to payment. A WhatsApp-first CRM for freelancers and micro-agencies in Latin America who sell recurring services to local businesses. The part every CRM forgets is collections, and that's the part you just used. I run my own client outreach on it every day.</p>
+    <p>From lead to client, from client to payment. A WhatsApp-first CRM for freelancers and micro-agencies in Latin America who sell recurring services to local businesses. The part every CRM forgets is collections, and that's the part you just used.</p>
     <ul>
     <li>Debt is derived, not stored: due status is computed at read time from billing day + payments. A whole billing subsystem with zero scheduled infrastructure.</li>
     <li>The public demo-booking endpoint is defended in layers: honeypot, anti-flood caps, an atomic Postgres rate limiter, and a DB-level UNIQUE that turns the race condition into a clean 409.</li>
     <li>Email replies are detected without Gmail OAuth: a Cloudflare Email Worker matches the sender to a lead and advances the pipeline on its own.</li>
     </ul>
     <p>Next.js · React · Supabase with row-level security · Paddle billing · Cloudflare Email Workers · Spanish and English.</p>
-    <p><a href="https://reachr.quovra.com" target="_blank" rel="noopener">reachr.quovra.com</a></p>
+    <p>The app is offline at the moment, so there is no login to try. The board above behaves the way it did.</p>
   </aside>
 </section>

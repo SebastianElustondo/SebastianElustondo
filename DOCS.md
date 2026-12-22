@@ -1,14 +1,14 @@
 # Portfolio personal — Sebastián Elustondo
 
-Sitio de una sola página, en inglés, donde los cinco productos destacados son juguetes reales y
+Sitio de una sola página, en inglés, donde los siete productos destacados son juguetes reales y
 funcionales. El texto sobre cada producto ("facts") aparece como recompensa después de interactuar
 (o con "Show me how it's built", o en modo CV).
 
 **Marco "Night Shift, Buenos Aires"** (v4, 2026-09-03): la página es un edificio leído de arriba a
-abajo. Hero = fachada con cinco ventanas encendidas (una por producto) y dos relojes reales; la paleta
+abajo. Hero = fachada con siete ventanas encendidas (una por producto; el 7º piso es un ventanal con Oliva) y dos relojes reales; la paleta
 cambia con la hora real de Buenos Aires (`?ba=HH` para previsualizar). Los juguetes son los
-departamentos. Bench = pisos bajos con ventanas tapiadas y placas (Nivelate sin link, por decisión de
-Sebastián). Contacto = planta baja con puerta, nota pegada y portero eléctrico que redacta el mail.
+departamentos. Después de los mundos va el tablero "What I take on" (qué trabajos toma, cada uno con su prueba y un
+botón que redacta el mail). Bench = 1er piso: dos cosas publicadas (Apify, pack de sprites) y dos en obra. Contacto = planta baja con puerta, nota pegada y portero eléctrico que redacta el mail.
 Footer = vereda. Las exploraciones descartadas (workbench, workorder) quedan en `src/explorations/`.
 
 ## Estructura
@@ -18,17 +18,23 @@ src/index.html      spine: barra, hero, modo CV, bench, contacto (placeholders @
 src/spine.css|js    marco Night Shift (Young Serif + Atkinson + Azeret Mono) + reveal de facts + modo CV
 src/explorations/   brief + 3 mockups de la exploración de diseño del marco
 src/CONTRACT.md     contrato que siguió cada juguete (anatomía, evento toy:done, paletas, copy)
-src/toys/<t>.{html,css,js}   pulso · trazo · quovra · reachr · cobro (cada uno autocontenido)
+src/sky.js          paleta según la hora de Buenos Aires; va inline antes del hero para que el primer pintado ya salga bien
+src/toys/<t>.{html,css,js}   oliva · nutremis · trazo · quovra · reachr · cobro · pulso (cada uno autocontenido)
+public/             se copia entero a dist/: CV, _headers, img/, robots.txt, sitemap.xml, 404.html
+public/oliva/       build del juego (NO está en git: el repo de Oliva es privado). Se arma con scripts/oliva.sh
 build.py            ensambla todo en ./index.html (single-file, deployable tal cual)
 ```
 
-Build: `python3 build.py` (opcional: ruta extra para la variante artifact sin `<head>`).
-Orden de mundos: pulso (CRT negro) → trazo (papel) → quovra (dark cálido) → reachr (crema) → cobro (crema).
+Build: `sh scripts/oliva.sh` (sólo la primera vez o si cambió el juego) y `python3 build.py` (opcional: ruta extra para la variante artifact sin `<head>`).
+Orden de mundos = pisos, de arriba a abajo: oliva → nutremis → trazo → quovra → reachr → cobro → pulso.
+El título, la descripción, OG/Twitter y JSON-LD salen de `build.py`; `img/og.jpg` es una captura del hero a 1200×630.
 
 ## Los juguetes
 
 | Mundo | Qué hace el visitante | Dispara facts cuando |
 |---|---|---|
+| oliva | abre el juego real en un iframe del mismo dominio y maneja hora, lluvia, clientes y cámara desde afuera (tarda ~10 s: genera los modelos por código) | primer control que toca |
+| nutremis | carga una consulta, elige quién lee la nota y mira el mismo registro con cuatro logins | guarda, o mira con otro login |
 | pulso | juega el loop real: tap cuando el blip cruza el arco rojo, 3 vidas, flatline | primer game over o 10 bpm |
 | trazo | dibuja en un canvas con los 18 colores, palabra con letras que se revelan, reloj 80 s | 3 trazos, ¡Listo! o tiempo |
 | quovra | prende módulos en el panel del dueño y ve cambiar el sitio de una barbería en un teléfono | 3+ módulos activos |
@@ -67,7 +73,7 @@ también en sebastian-elustondo.pages.dev). DNS: CNAME `sebastian` → `sebastia
 `public/` (CV en PDF, `_headers`) se copia a `dist/` en el build. Redeploy tras cambios:
 
 ```
-python3 build.py && npx wrangler pages deploy dist --project-name sebastian-elustondo --branch main --commit-dirty=true
+sh scripts/oliva.sh && python3 build.py && npx wrangler pages deploy dist --project-name sebastian-elustondo --branch main --commit-dirty=true
 ```
 
 Modo CV: el botón "Read the résumé instead" muestra el CV completo (experiencia, stack, educación)
@@ -78,5 +84,5 @@ Recursos externos: Google Fonts, el beacon de Cloudflare Web Analytics (sitio `s
 
 ## Pendientes
 
-- [ ] Link a GitHub en contacto (`TODO(Sebastián)` en src/index.html). LinkedIn ya está.
+- [ ] Reachr: la app está caída (su base de Supabase ya no existe). El mundo quedó sin link hasta decidir si vuelve.
 - [ ] Confirmar fechas de Kleva (el PDF dice "Jun 2026 - Present" y dos entradas con el mismo mes).

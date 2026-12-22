@@ -5,7 +5,7 @@ from nightshift import FONT_BODY, FONT_DISP, FONT_MONO, PALETTES, defs, esc, wri
 
 W = 1000
 PLACARDS = [
-    ("live",  "6º", "Live",  "five lit windows, one per product"),
+    ("live",  "6º", "Live",  "the lit windows, one per product"),
     ("stack", "3º", "Stack", "what the building is made of"),
 ]
 

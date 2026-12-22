@@ -2,3 +2,15 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
+
+# the game runs in an iframe of this same site, and is not a page of its own for search engines
+/oliva/*
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Robots-Tag: noindex
+
+/oliva/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/img/*
+  Cache-Control: public, max-age=604800

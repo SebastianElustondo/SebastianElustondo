@@ -1,0 +1,51 @@
+<section class="world w-nutremis" id="nutremis" aria-labelledby="nutremis-title">
+  <div class="stage">
+    <header class="nu-head">
+      <img src="/img/nutremis.webp" width="300" height="74" alt="Nutremis" loading="lazy">
+      <p>You're Ana, a nutritionist, and Sofía is in the chair. Record the visit, choose who may read the note, then look at the same record through someone else's login.</p>
+    </header>
+    <div class="nu-desk">
+      <form class="nu-visit" autocomplete="off">
+        <h3>Consulta de hoy <small>Sofía M.</small></h3>
+        <label class="nu-w"><span>Peso <output class="nu-kg">71,4 kg</output></span>
+          <input type="range" class="nu-range" min="66" max="78" step="0.1" value="71.4"></label>
+        <label class="nu-n"><span>Nota</span>
+          <textarea class="nu-note" rows="3" maxlength="160">Duerme mal desde el cambio de turno. Revisar la cena antes que las calorías.</textarea></label>
+        <fieldset class="nu-vis"><legend>¿Quién puede leer la nota?</legend>
+          <label><input type="radio" name="nu-vis" value="private" checked><span>Solo yo</span></label>
+          <label><input type="radio" name="nu-vis" value="team"><span>Equipo</span></label>
+          <label><input type="radio" name="nu-vis" value="patient"><span>Paciente</span></label>
+        </fieldset>
+        <button type="submit" class="nu-save">Guardar consulta</button>
+      </form>
+      <div class="nu-screen">
+        <div class="nu-as" role="group" aria-label="Look at the record as">
+          <span>Logged in as</span>
+          <button type="button" data-as="ana" aria-pressed="true">Ana</button>
+          <button type="button" data-as="carlos" aria-pressed="false">Carlos, same clinic</button>
+          <button type="button" data-as="sofia" aria-pressed="false">Sofía, the patient</button>
+          <button type="button" data-as="otra" aria-pressed="false">Another clinic</button>
+        </div>
+        <div class="nu-view" aria-live="polite">
+          <p class="nu-title"></p>
+          <svg class="nu-chart" viewBox="0 0 520 190" role="img"></svg>
+          <p class="nu-read"></p>
+          <p class="nu-none" hidden>No existe ese paciente.</p>
+        </div>
+        <p class="nu-db"><b>What Postgres answers</b> <span class="nu-rows"></span></p>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="peek">Show me how it's built</button>
+  <aside class="facts" hidden>
+    <h2 id="nutremis-title">Nutremis</h2>
+    <p>Software for nutrition practices: patients, visits, body measurements, meal plans as PDF, questionnaires, messaging, a calendar with reminders, and a portal where each patient sees their own side. Built with one other developer; I write most of it.</p>
+    <ul>
+      <li>Permissions live in the database. Around 200 row-level security policies decide what each login can read, so a forgotten check in the interface can't leak a patient.</li>
+      <li>Every clinic pays its own subscription through Mercado Pago, with a free trial, plan limits and read-only access when a payment lapses. The limits are enforced in Postgres, where two people clicking at once can't get past them.</li>
+      <li>Nothing ships unless the whole pipeline passes: types, unit tests, the security policies against a real database, and full browser runs of the main journeys.</li>
+    </ul>
+    <p>Next.js 16 · React 19 · Supabase (Postgres 17, Auth, Storage, Realtime) · Mercado Pago · Playwright.</p>
+    <p><a href="https://nutremis.vercel.app" target="_blank" rel="noopener">see it at nutremis.vercel.app</a></p>
+  </aside>
+</section>

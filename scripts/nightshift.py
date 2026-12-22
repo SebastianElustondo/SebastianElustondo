@@ -1,5 +1,5 @@
 """Shared pieces for the profile-README SVGs: the Night Shift palettes (same values as
-src/spine.js), the five product glyphs (read from src/spine.js so they never drift), and
+src/spine.js), the product glyphs (read from src/spine.js so they never drift), and
 small SVG helpers. Everything is stdlib only."""
 import html
 import json
@@ -40,7 +40,9 @@ FONT_MONO = "'Azeret Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menl
 
 # facade positions (floor, column) exactly as on sebastian.quovra.com
 WINDOWS = {
-    "pulso":  {"floor": 6, "col": 1, "bg": "#06090a", "glow": "#39ff8f", "ink": "#39ff8f"},
+    "oliva":  {"floor": 7, "col": None, "bg": "#101B33", "glow": "#ffc46b", "ink": "#F2B45C"},
+    "nutremis": {"floor": 6, "col": 1, "bg": "#EAF0F6", "glow": "#8fe6dc", "ink": "#0F2D4A"},
+    "pulso":  {"floor": 2, "col": 1, "bg": "#06090a", "glow": "#39ff8f", "ink": "#39ff8f"},
     "trazo":  {"floor": 5, "col": 3, "bg": "#f7f3e9", "glow": "#ffe3ae", "ink": "#2b2620"},
     "quovra": {"floor": 4, "col": 0, "bg": "#171310", "glow": "#7fc99a", "ink": "#F1EAE0"},
     "reachr": {"floor": 3, "col": 2, "bg": "#FAF7F0", "glow": "#cfe6c9", "ink": "#2E6B4B"},
@@ -59,7 +61,7 @@ EXTRA_GLYPHS = {
 
 
 def glyphs():
-    """Return {key: inner svg markup} for the five lit windows, parsed from src/spine.js."""
+    """Return {key: inner svg markup} for the lit windows, parsed from src/spine.js."""
     src = SPINE_JS.read_text(encoding="utf-8")
     out = dict(EXTRA_GLYPHS)
     for key in WINDOWS:

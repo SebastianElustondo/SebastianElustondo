@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sebastián Elustondo, software engineer and tech lead in Buenos Aires</title>
-<meta name="description" content="Software engineer and tech lead in Buenos Aires: Node.js, TypeScript, multi-tenant PostgreSQL, AWS, payments. Seven products you can use right on the page, including a 3D restaurant game.">
+<meta name="description" content="Software engineer and tech lead in Buenos Aires: Node.js, TypeScript, multi-tenant PostgreSQL, AWS, payments. Six products you can try right on the page, including a full day inside a 3D restaurant game.">
 <link rel="canonical" href="https://sebastian.quovra.com/">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://sebastian.quovra.com/">
 <meta property="og:title" content="Sebastián Elustondo, software engineer and tech lead in Buenos Aires">
-<meta property="og:description" content="Software engineer and tech lead in Buenos Aires: Node.js, TypeScript, multi-tenant PostgreSQL, AWS, payments. Seven products you can use right on the page, including a 3D restaurant game.">
+<meta property="og:description" content="Software engineer and tech lead in Buenos Aires: Node.js, TypeScript, multi-tenant PostgreSQL, AWS, payments. Six products you can try right on the page, including a full day inside a 3D restaurant game.">
 <meta property="og:image" content="https://sebastian.quovra.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A building at night with seven lit windows. The top floor is a restaurant full of people.">
+<meta property="og:image:alt" content="A building at night with six lit windows. The top floor is a restaurant full of people.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A0E22">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://sebastian.quovra.com/", "mainEntity": {"@type": "Person", "name": "Sebastián Elustondo", "url": "https://sebastian.quovra.com/", "image": "https://sebastian.quovra.com/img/og.jpg", "jobTitle": "Software engineer and tech lead", "homeLocation": {"@type": "City", "name": "Buenos Aires, Argentina"}, "knowsLanguage": ["es", "en"], "knowsAbout": ["Node.js", "TypeScript", "PostgreSQL", "Row-level security", "AWS", "Payment integrations", "Three.js", "WebSockets"], "sameAs": ["https://github.com/SebastianElustondo", "https://www.linkedin.com/in/sebastian-elustondo"]}}</script>
@@ -347,18 +347,10 @@ html.cv .cv-head{display:block;background:var(--plaster);color:var(--dim);border
 .w-oliva .ol-name{margin:0;font:600 clamp(48px,7vw,88px)/.95 var(--fraunces);letter-spacing:-.02em;color:var(--ol-gold)}
 .w-oliva .ol-sub{margin:0;max-width:52ch;color:var(--ol-dim)}
 .w-oliva .ol-view{position:relative;aspect-ratio:16/9;background:#070C17;overflow:hidden;border-radius:6px}
-.w-oliva .ol-poster,.w-oliva iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover}
-.w-oliva iframe{pointer-events:none;opacity:0;transition:opacity .9s}
-.w-oliva .ol-view[data-phase=open] iframe{opacity:1}
-.w-oliva .ol-open{position:absolute;left:50%;bottom:clamp(16px,5%,44px);transform:translateX(-50%);display:grid;gap:2px;min-width:min(290px,80%);padding:13px 24px 12px;border:0;border-radius:4px;background:var(--ol-gold);color:#23160A;font:inherit;text-align:center;cursor:pointer;box-shadow:0 10px 40px rgba(0,0,0,.55);transition:background .15s}
-.w-oliva .ol-open:hover{background:#FFC979}
-.w-oliva .ol-open b{font:600 21px/1.2 var(--fraunces)}
-.w-oliva .ol-open small{font-size:13px}
-.w-oliva .ol-view:not([data-phase=shut]) .ol-open{display:none}
-.w-oliva .ol-status{position:absolute;left:0;right:0;bottom:0;margin:0;padding:12px 18px;background:rgba(7,12,23,.82);color:var(--ol-ink);font-size:15px}
-.w-oliva .ol-status:empty{display:none}
+.w-oliva .ol-poster,.w-oliva video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.w-oliva video{opacity:0;transition:opacity .5s}
+.w-oliva video.on{opacity:1}
 .w-oliva .ol-desk{display:grid;grid-template-columns:minmax(220px,1fr) auto;align-items:end;gap:18px 36px;margin-top:20px}
-.w-oliva .ol-desk[hidden]{display:none}
 .w-oliva .ol-hour{display:block}
 .w-oliva .ol-hour span{display:flex;justify-content:space-between;font-size:15px;color:var(--ol-dim)}
 .w-oliva .ol-hh{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ol-ink)}
@@ -368,8 +360,11 @@ html.cv .cv-head{display:block;background:var(--plaster);color:var(--dim);border
 .w-oliva .ol-range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:var(--ol-gold);border:3px solid var(--ol-bg);box-shadow:0 0 0 2px var(--ol-gold)}
 .w-oliva .ol-range::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ol-gold);border:3px solid var(--ol-bg);box-shadow:0 0 0 2px var(--ol-gold)}
 .w-oliva .ol-btns{display:flex;flex-wrap:wrap;gap:10px}
-.w-oliva .ol-btns button{min-height:44px;padding:9px 16px;border:1px solid var(--ol-line);border-radius:4px;background:#16213A;color:var(--ol-ink);font:500 15px/1.2 var(--instrument);cursor:pointer}
+.w-oliva .ol-btns button,.w-oliva .ol-go{min-height:44px;padding:9px 16px;border:1px solid var(--ol-line);border-radius:4px;background:#16213A;color:var(--ol-ink);font:500 15px/1.2 var(--instrument);cursor:pointer}
 .w-oliva .ol-btns button:hover,.w-oliva .ol-btns button[aria-pressed=true]{border-color:var(--ol-gold);color:var(--ol-gold)}
+.w-oliva .ol-run{min-width:142px}
+.w-oliva .ol-go{display:inline-flex;align-items:center;justify-content:center;background:var(--ol-gold);border-color:var(--ol-gold);color:#23160A;font-weight:600;text-decoration:none}
+.w-oliva .ol-go:hover{background:#FFC979}
 .w-oliva .ol-play{margin:20px 0 0;color:var(--ol-dim)}
 .w-oliva a{color:var(--ol-gold);text-underline-offset:3px}
 .w-oliva :focus-visible{outline:2px solid var(--ol-gold);outline-offset:3px}
@@ -383,11 +378,12 @@ html.cv .cv-head{display:block;background:var(--plaster);color:var(--dim);border
 .w-oliva .facts li{margin:0 0 9px;max-width:66ch}
 .w-oliva .facts li::marker{color:var(--ol-gold)}
 @media(max-width:760px){
-.w-oliva .ol-view{aspect-ratio:4/3.4;margin:0 -16px;border-radius:0}
+.w-oliva .ol-view{aspect-ratio:4/3;margin:0 -16px;border-radius:0}
 .w-oliva .ol-desk{grid-template-columns:minmax(0,1fr)}
 .w-oliva .ol-btns button{flex:1 1 40%}
+.w-oliva .ol-go{flex:1 1 100%}
 }
-@media(prefers-reduced-motion:reduce){.w-oliva iframe,.w-oliva .ol-open{transition:none}}
+@media(prefers-reduced-motion:reduce){.w-oliva video{transition:none}}
 
 /* ===== toy: nutremis ===== */
 .w-nutremis{--nu-navy:#0F2D4A;--nu-teal:#0B8276;--nu-mint:#2EC4B6;--nu-bg:#EAF0F6;--nu-line:#CFDAE4;--nu-dim:#4F6478;background:var(--nu-bg);color:var(--nu-navy);font-family:var(--instrument);font-size:16px;line-height:1.5;padding:clamp(44px,6vw,88px) clamp(16px,4vw,56px)}
@@ -532,90 +528,6 @@ html.cv .cv-head{display:block;background:var(--plaster);color:var(--dim);border
 .w-trazo .facts,.w-trazo .tz-note,.w-trazo .tz-word i,.w-trazo .tz-tools button,.w-trazo .tz-clock .fg{animation:none;transition:none}
 .w-trazo .tz-tools button:hover{transform:none}
 }
-
-/* ===== toy: quovra ===== */
-.w-quovra{--bg:#171310;--ink:#F1EAE0;--mute:#A89E8D;--line:#2F2921;--green:#47B37C;--cream:#FAF7F0;--sink:#1C1913;--sline:#E2DACA;--fr:var(--fraunces,Fraunces,Georgia,serif);--in:var(--instrument,"Instrument Sans",system-ui,sans-serif);--e:cubic-bezier(.2,.7,.2,1);background:var(--bg);color:var(--ink);font-family:var(--in);padding:clamp(48px,8vw,104px) clamp(20px,5vw,72px);overflow:hidden}
-.w-quovra .stage,.w-quovra .peek,.w-quovra .facts{max-width:1120px;margin-left:auto;margin-right:auto}
-.w-quovra .dot{color:var(--green)}
-.w-quovra p{margin:0}
-.w-quovra .qv-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 48px;align-items:end;margin-bottom:44px}
-.w-quovra .qv-mark{font:500 clamp(44px,6.5vw,80px)/.95 var(--fr);letter-spacing:-.025em}
-.w-quovra .qv-lede{max-width:46ch;color:var(--mute);font-size:16px;line-height:1.5;padding-bottom:10px}
-.w-quovra .qv-split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
-.w-quovra .qv-panel{border:1px solid var(--line);padding:22px 24px 18px}
-.w-quovra .qv-ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:16px}
-.w-quovra .qv-client{margin:0;font:500 26px/1.1 var(--fr);letter-spacing:-.01em}
-.w-quovra .qv-sub{color:var(--mute);font:italic 13px var(--fr)}
-.w-quovra .qv-mods{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
-.w-quovra .qv-mod{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
-.w-quovra .qv-mod div{display:grid}
-.w-quovra .qv-n{font-size:15px;font-weight:500;color:var(--mute);transition:color .25s}
-.w-quovra .qv-mod.on .qv-n{color:var(--ink)}
-.w-quovra .qv-d{font-size:13px;line-height:1.4;color:var(--mute);margin-top:1px}
-.w-quovra .qv-sw{width:40px;height:22px;margin-top:1px;padding:0;border:1px solid var(--line);border-radius:4px;background:#0F0C0A;position:relative;cursor:pointer;transition:background .25s,border-color .25s}
-.w-quovra .qv-sw::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:2px;background:var(--mute);transition:transform .25s var(--e),background .25s}
-.w-quovra .qv-sw[aria-checked=true]{background:var(--green);border-color:var(--green)}
-.w-quovra .qv-sw[aria-checked=true]::after{transform:translateX(18px);background:var(--bg)}
-.w-quovra .qv-sw:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-.w-quovra .qv-onb{margin-top:16px;font:italic 16px/1.4 var(--fr)}
-.w-quovra .qv-onb-n,.w-quovra .qv-toast span{color:var(--mute)}
-.w-quovra .qv-toast{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s var(--e),opacity .3s}
-.w-quovra .qv-toast p{margin:0 0 14px;padding:9px 12px;border-left:2px solid var(--green);background:#1E1915;font-size:13px;line-height:1.4}
-.w-quovra .qv-toast b{display:block;font-weight:600}
-.w-quovra .qv-toast.show{grid-template-rows:1fr;opacity:1}
-.w-quovra .qv-phone{position:relative;width:300px;max-width:100%;margin:0 auto;padding:10px;border-radius:40px;background:#0F0C0A;border:1px solid var(--line);box-shadow:0 40px 60px -40px #000}
-.w-quovra .qv-phone::before{content:"";position:absolute;top:18px;left:50%;width:78px;height:20px;margin-left:-39px;border-radius:10px;background:#0F0C0A;z-index:3}
-.w-quovra .qv-screen{position:relative;height:600px;max-height:72vh;overflow-y:auto;border-radius:31px;background:var(--cream);color:var(--sink);font:11px/1.45 var(--in);scrollbar-width:none;touch-action:pan-y}
-.w-quovra .qv-screen::-webkit-scrollbar{display:none}
-.w-quovra .qv-sh{position:sticky;top:0;z-index:2;display:grid;padding:34px 16px 10px;background:var(--cream)}
-.w-quovra .qv-mute,.w-quovra .qv-sm,.w-quovra .qv-prod em{color:#776E5E;font-size:10px;font-style:normal}
-.w-quovra .qv-sf{padding:16px;color:#776E5E;font:italic 10px var(--fr);border-top:1px solid var(--sline)}
-.w-quovra .qv-sec{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .45s var(--e),opacity .3s,visibility 0s .45s}
-.w-quovra .qv-sec>div,.w-quovra .qv-toast>div{min-height:0;overflow:hidden}
-.w-quovra .qv-sec.on{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .45s var(--e),opacity .35s .1s,visibility 0s}
-.w-quovra .qv-site.unpub .qv-sec{grid-template-rows:0fr;opacity:0;visibility:hidden}
-.w-quovra .qv-site.unpub .qv-nosite{grid-template-rows:1fr;opacity:1;visibility:visible}
-.w-quovra .qv-blk{padding:14px 16px;border-top:1px solid var(--sline)}
-.w-quovra .qv-blk p+p{margin-top:6px}
-.w-quovra .qv-h1{font:500 19px/1.15 var(--fr);letter-spacing:-.01em;margin-bottom:8px}
-.w-quovra .qv-h2,.w-quovra .qv-st{font:500 14px/1.2 var(--fr)}
-.w-quovra .qv-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.w-quovra .qv-btn,.w-quovra .qv-inp,.w-quovra .qv-chips span{display:inline-block;padding:5px 9px;border-radius:3px;line-height:1.2}
-.w-quovra .qv-btn{background:var(--green);color:var(--bg);font-weight:600}
-.w-quovra .qv-inp{flex:1;border:1px solid var(--sline);background:#FFFDF8;color:#776E5E}
-.w-quovra .qv-chips{display:flex;flex-wrap:wrap;gap:4px}
-.w-quovra .qv-chips span{border:1px solid var(--sline);background:#FFFDF8}
-.w-quovra .qv-chips .sel{background:var(--sink);border-color:var(--sink);color:var(--cream)}
-.w-quovra .qv-prod{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--sline)}
-.w-quovra .qv-prod b{display:block;font-weight:600}
-.w-quovra .qv-stars{display:flex;gap:2px}
-.w-quovra .qv-stars svg{width:15px;height:15px;fill:var(--green)}
-.w-quovra .peek{display:block;width:100%;text-align:left;margin-top:36px;padding:6px 0;background:none;border:0;border-bottom:1px solid var(--line);color:var(--mute);font:italic 18px var(--fr);cursor:pointer;transition:color .2s,border-color .2s}
-.w-quovra .peek::after{content:" →";display:inline-block;transition:transform .2s}
-.w-quovra .peek:hover,.w-quovra .peek:focus-visible{color:var(--ink);border-color:var(--green);outline:0}
-.w-quovra .peek:hover::after{transform:translateX(4px)}
-.w-quovra .facts{position:relative;margin-top:44px;padding-top:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:start}
-.w-quovra .facts::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--green);transform-origin:left;animation:qv-draw .7s var(--e) both}
-.w-quovra .facts::after{content:"studio console — what's under the switches";position:absolute;top:10px;right:0;color:var(--mute);font:italic 13px var(--fr);animation:qv-wipe .5s .5s both}
-.w-quovra .facts>*{grid-column:1;animation:qv-wipe .8s .35s var(--e) both}
-.w-quovra .facts h2{margin:0;font:500 clamp(34px,4vw,48px)/1 var(--fr);letter-spacing:-.02em}
-.w-quovra .facts>p{font-size:16px;line-height:1.55}
-.w-quovra .facts>p:last-child{color:var(--mute);font-size:14px}
-.w-quovra .facts a,.w-quovra .qv-lnk{color:inherit;text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:2px}
-.w-quovra .facts ul{grid-column:2;grid-row:1/span 3;list-style:none;margin:0;padding:0;animation-delay:.55s}
-.w-quovra .facts li{position:relative;padding:12px 0 12px 20px;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--mute)}
-.w-quovra .facts li:last-child{border-bottom:1px solid var(--line)}
-.w-quovra .facts li::before{content:"";position:absolute;left:0;top:22px;width:10px;height:1px;background:var(--green)}
-@keyframes qv-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes qv-wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-@media (max-width:900px){
-.w-quovra .qv-head{grid-template-columns:1fr;gap:12px;margin-bottom:32px}
-.w-quovra .qv-split{grid-template-columns:1fr;gap:36px}
-.w-quovra .qv-screen{height:560px}
-.w-quovra .facts{grid-template-columns:1fr;padding-top:40px}
-.w-quovra .facts>*,.w-quovra .facts ul{grid-column:1;grid-row:auto}
-}
-@media (prefers-reduced-motion:reduce){.w-quovra *,.w-quovra ::before,.w-quovra ::after{transition:none!important;animation:none!important}}
 
 /* ===== toy: reachr ===== */
 .w-reachr{--paper:#FAF7F0;--ink:#1C1913;--acc:#1E7A4C;--hair:#E2DACA;--card:#FFFDF8;--mute:#776E5E;--bad:#B3402E;--pad:clamp(16px,4vw,56px);background:var(--paper);color:var(--ink);font-family:var(--instrument);font-size:15px;line-height:1.45;display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
@@ -972,7 +884,7 @@ html.cv .w-reachr .facts{grid-column:1;grid-row:auto;width:auto;max-width:760px;
       <div class="hero-text">
         <h1 id="hero-title">Sebastián Elustondo</h1>
         <p class="role">Software engineer and tech lead in Buenos Aires. <em>I build platforms for companies, and whole products of my own.</em></p>
-        <p class="who">Six years on production systems at <strong>Mercado Libre</strong>, <strong>Conekta</strong>, <strong>Spin</strong> and <strong>Kleva</strong>: Node.js, TypeScript, multi-tenant PostgreSQL, AWS, payments. After hours I design and ship complete products, from software for nutrition practices to a 3D restaurant game. Seven of them are the lit windows in this building, and you can use every one right here.</p>
+        <p class="who">Six years on production systems at <strong>Mercado Libre</strong>, <strong>Conekta</strong>, <strong>Spin</strong> and <strong>Kleva</strong>: Node.js, TypeScript, multi-tenant PostgreSQL, AWS, payments. After hours I design and ship complete products, from software for nutrition practices to a 3D restaurant game. Six of them are the lit windows in this building, and you can try every one right here.</p>
         <p class="ways"><a class="way" href="#work">What I take on</a><a class="way alt" href="#contact">Write to me</a></p>
 
         <div class="clocks" aria-live="off">
@@ -983,19 +895,18 @@ html.cv .w-reachr .facts{grid-column:1;grid-row:auto;width:auto;max-width:760px;
 
         <p class="dir-lead">Lit right now, top floor down:</p>
         <ol class="dir" id="dir">
-          <li><a href="#oliva" data-win="oliva"><span class="apt">7º</span><span class="say">Open a restaurant<small>Oliva · 3D game, running on this page</small></span></a></li>
+          <li><a href="#oliva" data-win="oliva"><span class="apt">7º</span><span class="say">Open a restaurant<small>Oliva · 3D game for the browser</small></span></a></li>
           <li><a href="#nutremis" data-win="nutremis"><span class="apt">6º B</span><span class="say">Read a patient's chart as four people<small>Nutremis · software for nutrition practices</small></span></a></li>
           <li><a href="#trazo" data-win="trazo"><span class="apt">5º D</span><span class="say">Draw a bicycle in 80 seconds<small>TrazoLoco · multiplayer</small></span></a></li>
-          <li><a href="#quovra" data-win="quovra"><span class="apt">4º A</span><span class="say">Switch a barbershop's business on<small>Quovra platform · built it, handed it over</small></span></a></li>
-          <li><a href="#reachr" data-win="reachr"><span class="apt">3º C</span><span class="say">Collect a debt by dragging it<small>Reachr · CRM</small></span></a></li>
-          <li><a href="#cobro" data-win="cobro"><span class="apt">2º E</span><span class="say">Price your hour in pesos<small>¿Cuánto cobro? · tool</small></span></a></li>
-          <li><a href="#pulso" data-win="pulso"><span class="apt">2º B</span><span class="say">Catch a heartbeat<small>Pulso · arcade</small></span></a></li>
+          <li><a href="#reachr" data-win="reachr"><span class="apt">4º A</span><span class="say">Collect a debt by dragging it<small>Reachr · CRM</small></span></a></li>
+          <li><a href="#cobro" data-win="cobro"><span class="apt">3º C</span><span class="say">Price your hour in pesos<small>¿Cuánto cobro? · tool</small></span></a></li>
+          <li><a href="#pulso" data-win="pulso"><span class="apt">2º E</span><span class="say">Catch a heartbeat<small>Pulso · arcade</small></span></a></li>
         </ol>
       </div>
 
       <div class="facade">
-        <p class="caption" id="caption">Seven windows are lit. Each one is a product I built, and you can use it in here. Pick a window and step in.</p>
-        <div class="block" id="block" aria-label="The building: seven lit windows, one per product">
+        <p class="caption" id="caption">Six windows are lit. Each one is a product I built, and you can try it in here. Pick a window and step in.</p>
+        <div class="block" id="block" aria-label="The building: six lit windows, one per product">
           <div class="roof" aria-hidden="true"><div class="tank"></div><div class="antenna"></div></div>
           <div class="nb l" aria-hidden="true"></div><div class="nb r" aria-hidden="true"></div>
           <a class="pent" href="#oliva" data-win="oliva" aria-label="7º. Open a restaurant. Oliva, 3D game."></a>
@@ -1057,23 +968,23 @@ html.cv .w-reachr .facts{grid-column:1;grid-row:auto;width:auto;max-width:760px;
   <div class="stage">
     <header class="ol-head">
       <p class="ol-name" aria-hidden="true">Oliva</p>
-      <p class="ol-sub">A restaurant game I'm making. This is the game itself, not a video: open it, pick the hour, fill the room.</p>
+      <p class="ol-sub">A restaurant game I'm making. This is one full day of it, straight out of the game's own renderer. Drag the hour.</p>
     </header>
-    <div class="ol-view" data-phase="shut">
-      <img class="ol-poster" src="/img/oliva-noche.webp" width="1600" height="900" alt="Oliva at night: an isometric restaurant with diners at candlelit tables, three cooks behind the counter, a fountain in the middle and people waiting on the pavement." loading="lazy" decoding="async">
-      <button type="button" class="ol-open"><b>Open the restaurant</b><small>about 2 MB, runs on your graphics card</small></button>
-      <p class="ol-status" role="status"></p>
+    <div class="ol-view">
+      <img class="ol-poster" src="/film/oliva.webp" width="1280" height="720" alt="Oliva at sunset: an isometric restaurant with diners at every table, cooks behind the counter, a fountain in the middle and people waiting on the pavement." loading="lazy" decoding="async">
+      <video class="ol-sun" data-src="/film/oliva-day.mp4" data-small="/film/oliva-day-s.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+      <video class="ol-wet" data-src="/film/oliva-rain.mp4" data-small="/film/oliva-rain-s.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
     </div>
-    <div class="ol-desk" hidden>
-      <label class="ol-hour"><span>Hour <output class="ol-hh">20:30</output></span>
-        <input type="range" class="ol-range" min="8" max="24" step="0.25" value="20.5"></label>
+    <div class="ol-desk">
+      <label class="ol-hour"><span>Hour <output class="ol-hh">18:00</output></span>
+        <input type="range" class="ol-range" id="ol-range" min="8" max="24" step="0.05" value="18" aria-valuetext="18:00"></label>
       <div class="ol-btns">
-        <button type="button" class="ol-crowd">Send in ten people</button>
+        <button type="button" class="ol-run">Stop the clock</button>
         <button type="button" class="ol-rain" aria-pressed="false">Make it rain</button>
-        <button type="button" class="ol-turn">Turn the building</button>
+        <a class="ol-go" href="https://kosvra.itch.io/oliva-restaurant-game" target="_blank" rel="noopener">Play the game</a>
       </div>
     </div>
-    <p class="ol-play">You only run the weather here. In the full game you run the place: <a href="https://kosvra.itch.io/oliva-restaurant-game" target="_blank" rel="noopener">play it free on itch.io</a> or <a href="https://www.y8.com/games/oliva_restaurant_game" target="_blank" rel="noopener">on Y8</a>.</p>
+    <p class="ol-play">In the game you run the place: the menu, the staff, the furniture. It's free in the browser, on <a href="https://kosvra.itch.io/oliva-restaurant-game" target="_blank" rel="noopener">itch.io</a> and <a href="https://www.y8.com/games/oliva_restaurant_game" target="_blank" rel="noopener">Y8</a>.</p>
   </div>
   <button type="button" class="peek">Show me how it's built</button>
   <aside class="facts" hidden>
@@ -1081,8 +992,8 @@ html.cv .w-reachr .facts{grid-column:1;grid-row:auto;width:auto;max-width:760px;
     <p>A restaurant sim in real-time 3D that runs in a browser tab. Customers walk in, sit, order, eat and pay; you decorate, hire, plan the menu and grow the building. It's free to play and it's the project I'm putting my nights into.</p>
     <ul>
       <li>Three.js and plain JavaScript modules, no game engine. The 560-odd models, their textures and every sound are generated in code, so the whole game downloads in a couple of megabytes.</li>
-      <li>The simulation is deterministic and runs apart from the renderer, so more than 650 automated tests run in seconds without opening a window.</li>
-      <li>It picks its own quality level per device. Phones get a lighter pipeline, and what you just opened is the same build.</li>
+      <li>The simulation is deterministic and runs apart from the renderer, so more than 650 automated tests run in seconds without opening a window. The film above comes from the same trick: one exact step of the simulation per frame.</li>
+      <li>It picks its own quality level per device. Phones get a lighter pipeline from the same build.</li>
       <li>Published on itch.io and Y8, with over 5,000 plays on Y8 so far. Each store has its own adapter for ads, saves and audio rules.</li>
     </ul>
     <p><a href="https://kosvra.itch.io/oliva-restaurant-game" target="_blank" rel="noopener">play Oliva on itch.io</a></p>
@@ -1189,142 +1100,6 @@ html.cv .w-reachr .facts{grid-column:1;grid-row:auto;width:auto;max-width:760px;
     </ul>
     <p>There is no ad budget behind it. People arrive from Google, from friends sending a room code, and about one visit in seven comes from an AI assistant that recommended it.</p>
     <p><a href="https://trazoloco.quovra.com" target="_blank" rel="noopener">play with friends at trazoloco.quovra.com</a></p>
-  </aside>
-</section>
-
-
-<!-- ===== toy: quovra ===== -->
-<section class="world w-quovra" id="quovra" aria-labelledby="quovra-title">
-  <div class="stage">
-    <header class="qv-head">
-      <p class="qv-mark" aria-hidden="true">Quovra<span class="dot">.</span></p>
-      <p class="qv-lede">One platform, switched on per client. This is the owner panel of a real kind of customer — a barbershop — and the public site their visitors see. Flip a module. The site changes in front of you.</p>
-    </header>
-
-    <div class="qv-split">
-      <div class="qv-panel" aria-label="Owner panel of Barbería Hestia">
-        <div class="qv-ph">
-          <h3 class="qv-client">Barbería Hestia</h3>
-          <p class="qv-sub">Owner panel · modules</p>
-        </div>
-
-        <div class="qv-toast" role="status" aria-live="polite"><div><p><b>Reporte mensual enviado</b><span>owner-only · nothing changes on the public site</span></p></div></div>
-
-        <ul class="qv-mods" role="list">
-          <li class="qv-mod on">
-            <button type="button" class="qv-sw" role="switch" aria-checked="true" data-mod="sitio" aria-labelledby="qv-n-sitio" aria-describedby="qv-d-sitio"></button>
-            <div><span class="qv-n" id="qv-n-sitio">sitio</span><span class="qv-d" id="qv-d-sitio">Pages, hours, map and WhatsApp. The base everything else plugs into.</span></div>
-          </li>
-          <li class="qv-mod">
-            <button type="button" class="qv-sw" role="switch" aria-checked="false" data-mod="turnos" aria-labelledby="qv-n-turnos" aria-describedby="qv-d-turnos"></button>
-            <div><span class="qv-n" id="qv-n-turnos">turnos</span><span class="qv-d" id="qv-d-turnos">Online booking with time slots and a Mercado Pago deposit.</span></div>
-          </li>
-          <li class="qv-mod">
-            <button type="button" class="qv-sw" role="switch" aria-checked="false" data-mod="tienda" aria-labelledby="qv-n-tienda" aria-describedby="qv-d-tienda"></button>
-            <div><span class="qv-n" id="qv-n-tienda">tienda</span><span class="qv-d" id="qv-d-tienda">A small catalog with real stock, sold straight from the site.</span></div>
-          </li>
-          <li class="qv-mod">
-            <button type="button" class="qv-sw" role="switch" aria-checked="false" data-mod="resenas" aria-labelledby="qv-n-resenas" aria-describedby="qv-d-resenas"></button>
-            <div><span class="qv-n" id="qv-n-resenas">reseñas</span><span class="qv-d" id="qv-d-resenas">Asks happy clients for a Google review after their visit.</span></div>
-          </li>
-          <li class="qv-mod">
-            <button type="button" class="qv-sw" role="switch" aria-checked="false" data-mod="eventos" aria-labelledby="qv-n-eventos" aria-describedby="qv-d-eventos"></button>
-            <div><span class="qv-n" id="qv-n-eventos">eventos</span><span class="qv-d" id="qv-d-eventos">Announces the next event and takes sign-ups.</span></div>
-          </li>
-          <li class="qv-mod">
-            <button type="button" class="qv-sw" role="switch" aria-checked="false" data-mod="avisos" aria-labelledby="qv-n-avisos" aria-describedby="qv-d-avisos"></button>
-            <div><span class="qv-n" id="qv-n-avisos">avisos</span><span class="qv-d" id="qv-d-avisos">A newsletter box. One email a month to the client list.</span></div>
-          </li>
-          <li class="qv-mod">
-            <button type="button" class="qv-sw" role="switch" aria-checked="false" data-mod="reportes" aria-labelledby="qv-n-reportes" aria-describedby="qv-d-reportes"></button>
-            <div><span class="qv-n" id="qv-n-reportes">reportes</span><span class="qv-d" id="qv-d-reportes">A monthly report to the owner's inbox. Invisible to visitors.</span></div>
-          </li>
-          <li class="qv-mod">
-            <button type="button" class="qv-sw" role="switch" aria-checked="false" data-mod="socios" aria-labelledby="qv-n-socios" aria-describedby="qv-d-socios"></button>
-            <div><span class="qv-n" id="qv-n-socios">socios</span><span class="qv-d" id="qv-d-socios">Memberships, plans and classes, with a free trial class.</span></div>
-          </li>
-        </ul>
-
-        <p class="qv-onb"><span>Onboarding: 0 lines of code written.</span> <span class="qv-onb-n">1 module live.</span></p>
-      </div>
-
-      <div class="qv-phone" aria-label="Preview of the client's public site">
-        <div class="qv-screen">
-          <div class="qv-site">
-            <header class="qv-sh">
-              <span class="qv-st">Barbería Hestia</span>
-              <span class="qv-sm">Villa Crespo · desde 2014</span>
-            </header>
-
-            <div class="qv-sec on" data-sec="sitio"><div><div class="qv-blk">
-              <p class="qv-h1">Cortes con turno,<br>sin espera.</p>
-              <p>Lun a Sáb · 10 a 20 h<br>Av. Corrientes 5120</p>
-              <p class="qv-row"><span class="qv-btn">Escribinos por WhatsApp</span><span class="qv-lnk">Cómo llegar</span></p>
-            </div></div></div>
-
-            <div class="qv-sec" data-sec="turnos"><div><div class="qv-blk">
-              <p class="qv-h2">Reservar turno</p>
-              <p class="qv-chips"><span>Hoy 16:30</span><span class="sel">Hoy 18:00</span><span>Mañ 11:00</span><span>Mañ 15:30</span></p>
-              <p class="qv-mute">Seña por Mercado Pago · $3.000 · se descuenta del corte</p>
-              <p><span class="qv-btn">Reservar y pagar seña</span></p>
-            </div></div></div>
-
-            <div class="qv-sec" data-sec="tienda"><div><div class="qv-blk">
-              <p class="qv-h2">Tienda</p>
-              <p class="qv-prod"><span><b>Pomada mate 100 g</b><em>7 en stock</em></span><span>$9.800</span></p>
-              <p class="qv-prod"><span><b>Aceite para barba</b><em>Últimas 2</em></span><span>$7.200</span></p>
-              <p><span class="qv-btn">Agregar al carrito</span></p>
-            </div></div></div>
-
-            <div class="qv-sec" data-sec="socios"><div><div class="qv-blk">
-              <p class="qv-h2">Planes y clases</p>
-              <p class="qv-prod"><span><b>Plan mensual</b><em>4 cortes · barba incluida</em></span><span>$28.000</span></p>
-              <p class="qv-prod"><span><b>Curso de barbería</b><em>sábados · 8 clases</em></span><span>$45.000</span></p>
-              <p><span class="qv-btn">Clase de prueba gratis</span></p>
-            </div></div></div>
-
-            <div class="qv-sec" data-sec="eventos"><div><div class="qv-blk">
-              <p class="qv-h2">Próximo evento: Noche de barbas</p>
-              <p>Jue 18 · 20 h · cupos limitados · trae a un amigo</p>
-              <p><span class="qv-btn">Anotarme</span></p>
-            </div></div></div>
-
-            <div class="qv-sec" data-sec="resenas"><div><div class="qv-blk qv-rev">
-              <p class="qv-h2">¿Cómo te fue?</p>
-              <p class="qv-stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7L18.3 22 12 18.2 5.7 22l1.7-7.7L2 9.6 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7L18.3 22 12 18.2 5.7 22l1.7-7.7L2 9.6 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7L18.3 22 12 18.2 5.7 22l1.7-7.7L2 9.6 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7L18.3 22 12 18.2 5.7 22l1.7-7.7L2 9.6 9 9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7L18.3 22 12 18.2 5.7 22l1.7-7.7L2 9.6 9 9z"/></svg></p>
-              <p>Dejanos tu reseña en Google</p>
-            </div></div></div>
-
-            <div class="qv-sec" data-sec="avisos"><div><div class="qv-blk">
-              <p class="qv-h2">Novedades por mail</p>
-              <p class="qv-row"><span class="qv-inp">tu@mail.com</span><span class="qv-btn">Suscribirme</span></p>
-              <p class="qv-mute">Un mail al mes. Sin spam.</p>
-            </div></div></div>
-
-            <div class="qv-sec qv-nosite"><div><div class="qv-blk">
-              <p class="qv-h2">Sitio sin publicar</p>
-              <p class="qv-mute">Activá «sitio» en el panel y esta página aparece.</p>
-            </div></div></div>
-
-            <footer class="qv-sf">Hecho con Quovra<span class="dot">.</span></footer>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <button type="button" class="peek">Show me how it's built</button>
-
-  <aside class="facts" hidden>
-    <h2 id="quovra-title">Quovra<span class="dot">.</span></h2>
-    <p>The multi-tenant platform I designed and built under the Quovra name. What you just did is the whole business model: every capability is built once and switched on per client by configuration. Bookings with Mercado Pago deposits, an online store with real stock control, review funnels, gym memberships, a site builder. The acid test for every feature: can a whole client be onboarded without writing code?</p>
-    <ul>
-    <li>One Postgres database behind independent Cloudflare Workers, Astro SSR for the owner and member panels, R2 for uploads, Supabase Vault for per-tenant secrets.</li>
-    <li>Free-tier ceilings drove the architecture: with 5 cron triggers per account, expiring holds are computed at read time, so work scales with usage, not with tenants.</li>
-    <li>Deposits go straight to each business's own Mercado Pago account. Per-tenant credentials live in Supabase Vault; only the payment webhook can confirm, or undo, a paid booking.</li>
-    <li>Deny-all row-level security: no table is readable by any client key; every query runs server-side through the service role, scoped by tenant.</li>
-    </ul>
-    <p>Founding client migrated from a legacy system. I handed the platform over in October 2026; <a href="https://quovra.com" target="_blank" rel="noopener">quovra.com</a> is now the label I publish my own products under.</p>
   </aside>
 </section>
 
@@ -1540,13 +1315,13 @@ html.cv .w-reachr .facts{grid-column:1;grid-row:auto;width:auto;max-width:760px;
           <li>
             <h3>A multi-user platform</h3>
             <p>Accounts, roles, subscriptions, an admin side, and data that stays separate per customer because the database enforces it.</p>
-            <p class="proof">Done in <a href="#nutremis">Nutremis</a> and <a href="#quovra">Quovra</a></p>
+            <p class="proof">Done in <a href="#nutremis">Nutremis</a></p>
             <button type="button" data-ring="a multi-user platform">Ring about this</button>
           </li>
           <li>
             <h3>Payments and integrations</h3>
             <p>Mercado Pago, Paddle, OAuth, webhooks. Including the unglamorous part: retries, duplicates, refunds and payments that arrive late.</p>
-            <p class="proof">Done at Conekta, and in <a href="#quovra">Quovra</a> and <a href="#nutremis">Nutremis</a></p>
+            <p class="proof">Done at Conekta, and in <a href="#nutremis">Nutremis</a></p>
             <button type="button" data-ring="a payments or third-party integration">Ring about this</button>
           </li>
           <li>
@@ -1684,15 +1459,13 @@ html.cv .w-reachr .facts{grid-column:1;grid-row:auto;width:auto;max-width:760px;
       svg:'<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M10 22 L40 8 L70 22" fill="none" stroke="#F2B45C" stroke-width="3" stroke-linejoin="round"/><path d="M12 24 h56 v8 a7 7 0 0 1 -14 0 a7 7 0 0 1 -14 0 a7 7 0 0 1 -14 0 a7 7 0 0 1 -14 0 Z" fill="#B5432F" stroke="#F6EAD2" stroke-width="1.5"/><path d="M26 24 v8 a7 7 0 0 0 14 0 v-8 Z M54 24 v8 a7 7 0 0 0 14 0 v-8 Z" fill="#F6EAD2"/><rect x="16" y="42" width="48" height="12" fill="#F2B45C"/><rect x="34" y="40" width="12" height="14" fill="#3B2318"/></svg>'},
     nutremis:{floor:6,col:1,name:'Nutremis',kind:'health SaaS',say:'Read a patient\u2019s chart as four people',bg:'#EAF0F6',glow:'#8fe6dc',ink:'#0F2D4A',
       svg:'<svg viewBox="0 0 80 60" aria-hidden="true"><circle cx="24" cy="13" r="7" fill="#0F2D4A"/><circle cx="56" cy="13" r="7" fill="#2EC4B6"/><rect x="17" y="23" width="14" height="31" rx="7" fill="#0F2D4A"/><rect x="49" y="23" width="14" height="31" rx="7" fill="#2EC4B6"/><path d="M20 25 Q26 21 33 27 L62 46 Q60 54 54 54 L27 32" fill="#2B6F8F" opacity=".85"/></svg>'},
-    pulso: {floor:2,col:1,name:'Pulso',kind:'arcade',say:'Catch a heartbeat',bg:'#06090a',glow:'#39ff8f',ink:'#39ff8f',
+    pulso: {floor:2,col:4,name:'Pulso',kind:'arcade',say:'Catch a heartbeat',bg:'#06090a',glow:'#39ff8f',ink:'#39ff8f',
       svg:'<svg viewBox="0 0 80 60" aria-hidden="true"><rect x="12" y="8" width="56" height="34" rx="2" fill="none" stroke="#39ff8f" stroke-width="3"/><polyline points="18,26 30,26 35,16 41,36 46,22 50,26 62,26" fill="none" stroke="#39ff8f" stroke-width="2.5" stroke-linejoin="round"/><rect x="34" y="44" width="12" height="6" fill="#39ff8f"/><rect x="24" y="50" width="32" height="3" fill="#39ff8f"/></svg>'},
     trazo: {floor:5,col:3,name:'TrazoLoco',kind:'multiplayer',say:'Draw a bicycle in 80 seconds',bg:'#f7f3e9',glow:'#ffe3ae',ink:'#2b2620',
       svg:'<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M8 48 L8 16 Q24 10 40 16 L40 48 Q24 42 8 48 Z" fill="#fff" stroke="#2b2620" stroke-width="2.5"/><path d="M40 16 Q56 10 72 16 L72 48 Q56 42 40 48 Z" fill="#fff" stroke="#2b2620" stroke-width="2.5"/><circle cx="22" cy="34" r="6" fill="none" stroke="#d23b2f" stroke-width="2"/><circle cx="58" cy="34" r="6" fill="none" stroke="#2f6bd2" stroke-width="2"/><path d="M22 34 L34 22 L46 34 L58 34 M34 22 L44 22" fill="none" stroke="#2b2620" stroke-width="2"/><rect x="60" y="4" width="4" height="22" transform="rotate(35 62 15)" fill="#e0b52c" stroke="#2b2620" stroke-width="1.5"/></svg>'},
-    quovra:{floor:4,col:0,name:'Quovra',kind:'SaaS platform',say:"Switch a barbershop's business on",bg:'#171310',glow:'#7fc99a',ink:'#F1EAE0',
-      svg:'<svg viewBox="0 0 80 60" aria-hidden="true"><rect x="14" y="10" width="52" height="32" rx="2" fill="#221c17" stroke="#F1EAE0" stroke-width="2.5"/><rect x="18" y="14" width="44" height="24" fill="#2b241e"/><rect x="22" y="18" width="18" height="3" fill="#F1EAE0" opacity=".85"/><rect x="22" y="24" width="30" height="2" fill="#F1EAE0" opacity=".45"/><rect x="22" y="29" width="24" height="2" fill="#F1EAE0" opacity=".45"/><circle cx="56" cy="20" r="3.5" fill="#5FBF86"/><rect x="8" y="44" width="64" height="4" rx="1" fill="#F1EAE0"/></svg>'},
-    reachr:{floor:3,col:2,name:'Reachr',kind:'CRM',say:'Collect a debt by dragging it',bg:'#FAF7F0',glow:'#cfe6c9',ink:'#2E6B4B',
+    reachr:{floor:4,col:0,name:'Reachr',kind:'CRM',say:'Collect a debt by dragging it',bg:'#FAF7F0',glow:'#cfe6c9',ink:'#2E6B4B',
       svg:'<svg viewBox="0 0 80 60" aria-hidden="true"><rect x="30" y="6" width="22" height="44" rx="4" fill="#fff" stroke="#2E6B4B" stroke-width="2.5"/><rect x="34" y="12" width="14" height="28" fill="#DCEBDD"/><circle cx="41" cy="45" r="1.8" fill="#2E6B4B"/><path d="M22 20 Q14 28 22 36" fill="none" stroke="#2E6B4B" stroke-width="2.5"/><path d="M58 20 Q66 28 58 36" fill="none" stroke="#2E6B4B" stroke-width="2.5"/><path d="M15 15 Q4 28 15 41" fill="none" stroke="#2E6B4B" stroke-width="2" opacity=".5"/><path d="M65 15 Q76 28 65 41" fill="none" stroke="#2E6B4B" stroke-width="2" opacity=".5"/></svg>'},
-    cobro: {floor:2,col:4,name:'¿Cuánto cobro?',kind:'tool',say:'Price your hour in pesos',bg:'#FAF7F0',glow:'#f7e2b0',ink:'#1C1813',
+    cobro: {floor:3,col:2,name:'¿Cuánto cobro?',kind:'tool',say:'Price your hour in pesos',bg:'#FAF7F0',glow:'#f7e2b0',ink:'#1C1813',
       svg:'<svg viewBox="0 0 80 60" aria-hidden="true"><rect x="16" y="6" width="48" height="48" fill="#fff" stroke="#1C1813" stroke-width="2.5"/><line x1="22" y1="18" x2="58" y2="18" stroke="#1C1813" stroke-width="2"/><line x1="22" y1="27" x2="50" y2="27" stroke="#1C1813" stroke-width="1.5" opacity=".6"/><line x1="22" y1="34" x2="54" y2="34" stroke="#1C1813" stroke-width="1.5" opacity=".6"/><line x1="22" y1="41" x2="46" y2="41" stroke="#1C1813" stroke-width="1.5" opacity=".6"/><text x="44" y="51" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#1F7A45">$</text></svg>'}
   };
   function apt(w){ return w.floor+'º'+(w.col < 0 ? '' : ' '+COLS[w.col]); }
@@ -1818,18 +1591,18 @@ html.cv .w-reachr .facts{grid-column:1;grid-row:auto;width:auto;max-width:760px;
 })();
 
 /* ===== toy: oliva ===== */
-/* OLIVA — the real game, same build as the stores, in a same-origin iframe (public/oliva, see scripts/oliva.sh).
-   Nothing loads until the visitor asks. The iframe takes no pointer events, so it never traps the page scroll;
-   the controls below it drive the game through its own debug API. */
+/* OLIVA — a full day of the real game, filmed frame by frame (scripts/oliva-film.mjs) and played as video,
+   so the page stays light. One second of film is one hour of the day: the slider is the video's clock.
+   Nothing downloads until the window is close to the screen; the rain is a second film, fetched on demand. */
 (function () {
   'use strict';
   var root = document.getElementById('oliva');
   if (!root) return;
   var q = function (s) { return root.querySelector(s); };
-  var view = q('.ol-view'), open = q('.ol-open'), status = q('.ol-status'), desk = q('.ol-desk');
-  var range = q('.ol-range'), hh = q('.ol-hh'), rain = q('.ol-rain');
-  var frame = null, G = null, seen = true, done = false, slow = 0;
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var view = q('.ol-view'), sun = q('.ol-sun'), wet = q('.ol-wet');
+  var range = q('.ol-range'), hh = q('.ol-hh'), run = q('.ol-run'), rain = q('.ol-rain');
+  var OPEN = 8, HOURS = 16, film = sun, near = false, seen = false, held = false, want = null, done = false;
+  if ((navigator.connection && navigator.connection.saveData) || matchMedia('(prefers-reduced-motion: reduce)').matches) held = true;
 
   function finish() {
     if (done) return;
@@ -1841,73 +1614,75 @@ html.cv .w-reachr .facts{grid-column:1;grid-row:auto;width:auto;max-width:760px;
     m = m % 60;
     return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
   }
-  function pause() { if (G && G.setPausa) G.setPausa('portfolio', !seen || document.hidden); }
-  function fail() {
-    clearTimeout(slow);
-    if (frame) { frame.remove(); frame = null; }
-    G = null;
-    view.setAttribute('data-phase', 'failed');
-    status.textContent = "This browser couldn't open it. The full game is linked below.";
-    finish();
+  function show(hour) {
+    hh.textContent = clock(Math.round(hour * 4) / 4);
+    range.setAttribute('aria-valuetext', hh.textContent);
   }
-  function ready(game) {
-    G = game;
-    clearTimeout(slow);
-    if (G.audio && G.audio.silenciar) G.audio.silenciar('portfolio', true);
-    /* start with the room half full instead of an empty restaurant */
-    try { G.sim.populate(0.6); G.spawnCustomers(4); } catch (e) {}
-    setTimeout(function () {
-      if (!G) return;
-      view.setAttribute('data-phase', 'open');
-      status.textContent = '';
-      desk.hidden = false;
-      if (document.activeElement === document.body) range.focus({ preventScroll: true });
-      pause();
-    }, 700);
-  }
-  open.addEventListener('click', function () {
-    if (frame) return;
-    view.setAttribute('data-phase', 'loading');
-    status.textContent = 'Building every chair, plate and lamp from code. It takes about ten seconds…';
-    frame = document.createElement('iframe');
-    frame.title = 'Oliva, the restaurant, running live';
-    frame.tabIndex = -1;
-    frame.src = '/oliva/?scene=demo&nosave&lang=en&noui&time=' + range.value;
-    frame.addEventListener('load', function () {
-      var tries = 0;
-      (function wait() {
-        if (!frame) return;
-        var g = null;
-        try { g = frame.contentWindow.__GAME__; } catch (e) { return fail(); }
-        if (g && g.ready && g.loop) { Promise.resolve(g.ready).then(function () { ready(g); }, fail); return; }
-        if (tries++ > 240) return fail();
-        setTimeout(wait, 100);
-      })();
+  function at(v) { return Math.min(v - OPEN, HOURS - 0.05); }
+  function load(v) {
+    if (v.src) return;
+    v.src = v.getAttribute(view.clientWidth > 700 ? 'data-src' : 'data-small');
+    v.addEventListener('loadedmetadata', function () { v.currentTime = at(+range.value); });
+    v.addEventListener('canplay', play);
+    v.addEventListener('seeked', function () {
+      if (v === film) { sun.classList.toggle('on', true); wet.classList.toggle('on', v === wet); }
+      if (want !== null && v === film) { var t = want; want = null; v.currentTime = t; }
     });
-    view.insertBefore(frame, open);
-    slow = setTimeout(function () { status.textContent = 'Almost there, seating the guests…'; slow = setTimeout(fail, 50000); }, 10000);
-  });
+  }
+  function play() {
+    run.textContent = held ? 'Let the day run' : 'Stop the clock';
+    if (film.readyState < 2) return;
+    if (held || !seen || document.hidden) film.pause();
+    else if (film.paused) { var p = film.play(); if (p) p.catch(function () { held = true; run.textContent = 'Let the day run'; }); }
+  }
+  /* follow the film with the slider, only while it plays */
+  function follow() {
+    if (film.paused) return;
+    var hour = OPEN + film.currentTime;
+    range.value = hour;
+    show(hour);
+    requestAnimationFrame(follow);
+  }
+  sun.addEventListener('playing', follow);
+  wet.addEventListener('playing', follow);
 
   range.addEventListener('input', function () {
-    hh.textContent = clock(+range.value);
-    range.setAttribute('aria-valuetext', hh.textContent);
-    if (G) G.setTime(+range.value % 24);
+    held = true;
+    load(film);
+    play();
+    show(+range.value);
+    if (film.readyState > 0) { if (film.seeking) want = at(+range.value); else film.currentTime = at(+range.value); }
     finish();
   });
-  q('.ol-crowd').addEventListener('click', function () { if (G) G.spawnCustomers(10); finish(); });
-  q('.ol-turn').addEventListener('click', function () { if (G) G.camera.rotate(1); finish(); });
+  /* the track moves in 3-minute steps so it glides; the keyboard gets half hours */
+  range.addEventListener('keydown', function (e) {
+    var d = { ArrowRight: 0.5, ArrowUp: 0.5, ArrowLeft: -0.5, ArrowDown: -0.5 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    range.value = +range.value + d;
+    range.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  run.addEventListener('click', function () { held = !held; load(film); play(); finish(); });
   rain.addEventListener('click', function () {
-    var on = rain.getAttribute('aria-pressed') !== 'true';
+    var on = rain.getAttribute('aria-pressed') !== 'true', old = film;
     rain.setAttribute('aria-pressed', on ? 'true' : 'false');
     rain.textContent = on ? 'Stop the rain' : 'Make it rain';
-    if (G && G.env && G.env.setWeather) G.env.setWeather(on ? 'rain' : 'clear', still);
+    film = on ? wet : sun;
+    want = null;
+    old.pause();
+    if (film.src) film.currentTime = at(+range.value); else load(film);
+    play();
     finish();
   });
 
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; pause(); }).observe(view);
-  }
-  document.addEventListener('visibilitychange', pause);
+    new IntersectionObserver(function (es) {
+      if (es[es.length - 1].isIntersecting && !near) { near = true; if (!held) load(sun); }
+    }, { rootMargin: '500px 0px' }).observe(view);
+    new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; play(); }, { threshold: 0.25 }).observe(view);
+  } else { seen = true; load(sun); }
+  document.addEventListener('visibilitychange', play);
+  play();
 })();
 
 /* ===== toy: nutremis ===== */
@@ -2292,112 +2067,6 @@ html.cv .w-reachr .facts{grid-column:1;grid-row:auto;width:auto;max-width:760px;
   else auto();
 })();
 
-/* ===== toy: quovra ===== */
-/* QUOVRA — flip modules on, watch the client's site change. One IIFE, ES2019, no deps. */
-(function () {
-  'use strict';
-
-  var NAME = 'quovra';
-  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-
-  function mount(root) {
-    var section = root || document.getElementById(NAME);
-    if (!section || section.__qvMounted) return;
-    section.__qvMounted = true;
-
-    var switches = [].slice.call(section.querySelectorAll('.qv-sw[role="switch"][data-mod]'));
-    var screen = section.querySelector('.qv-screen');
-    var site = section.querySelector('.qv-site');
-    var toast = section.querySelector('.qv-toast');
-    var counter = section.querySelector('.qv-onb-n');
-    var secs = {};
-    [].forEach.call(section.querySelectorAll('.qv-sec[data-sec]'), function (el) {
-      secs[el.getAttribute('data-sec')] = el;
-    });
-
-    var done = false;
-    var toastTimer = 0;
-    var scrollTimer = 0;
-
-    function isOn(sw) { return sw.getAttribute('aria-checked') === 'true'; }
-    function motionless() { return reduce.matches; }
-
-    // Scroll the phone screen (never the page) so the section that just appeared is in view.
-    function reveal(sec) {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(function () {
-        var top = Math.max(0, sec.offsetTop - 56);
-        if (screen.scrollTo) screen.scrollTo({ top: top, behavior: motionless() ? 'auto' : 'smooth' });
-        else screen.scrollTop = top;
-      }, motionless() ? 0 : 120);
-    }
-
-    // Owner-only toast: "reportes" changes nothing on the public site.
-    function showToast() {
-      clearTimeout(toastTimer);
-      toast.classList.add('show');
-      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 3200);
-    }
-
-    function update() {
-      var n = switches.filter(isOn).length;
-      counter.textContent = n + (n === 1 ? ' module live.' : ' modules live.');
-      if (!done && n >= 3) {
-        done = true;
-        section.dispatchEvent(new CustomEvent('toy:done', { bubbles: true, detail: { toy: NAME } }));
-      }
-    }
-
-    function setMod(sw, on, silent) {
-      var mod = sw.getAttribute('data-mod');
-      sw.setAttribute('aria-checked', on ? 'true' : 'false');
-      var row = sw.parentNode;
-      if (row && row.classList) row.classList.toggle('on', on);
-
-      var sec = secs[mod];
-      if (sec) {
-        sec.classList.toggle('on', on);
-        if (on && !silent && !site.classList.contains('unpub')) reveal(sec);
-      }
-      if (mod === 'sitio') {
-        site.classList.toggle('unpub', !on);
-        if (on && !silent) reveal(sec || site);
-      }
-      if (mod === 'reportes' && on && !silent) showToast();
-      if (!silent) update();
-    }
-
-    // Wire the switches. Native <button> gives us Space/Enter for free; click covers mouse,
-    // touch and pen via the browser's pointer pipeline.
-    switches.forEach(function (sw) {
-      sw.addEventListener('click', function (e) {
-        e.stopPropagation();
-        setMod(sw, !isOn(sw));
-      });
-      // The whole row is a hit target, but only the switch is focusable.
-      var row = sw.parentNode;
-      row.addEventListener('click', function (e) {
-        if (e.target === sw || sw.contains(e.target)) return;
-        sw.click();
-      });
-    });
-
-    // Initial state from markup: only "sitio" starts on.
-    switches.forEach(function (sw) { setMod(sw, isOn(sw), true); });
-    update();
-  }
-
-  window.Toys = window.Toys || {};
-  window.Toys[NAME] = { mount: mount };
-
-  // Self-mount if the spine does not call mount(); mount() is idempotent.
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { mount(); });
-  } else {
-    mount();
-  }
-})();
-
 /* ===== toy: reachr ===== */
 /* Reachr. — drag a lead through the pipeline. One IIFE, no deps. */
 (function () {
@@ -2479,7 +2148,7 @@ html.cv .w-reachr .facts{grid-column:1;grid-row:auto;width:auto;max-width:760px;
     /* ---- the reminder composes itself ---- */
     function text(card) {
       var to = card.getAttribute('data-to'), amt = card.getAttribute('data-amt'), svc = card.getAttribute('data-svc');
-      return 'Hola ' + to + ', te escribo de Quovra 👋 Te paso el recordatorio del mes: USD ' + amt +
+      return 'Hola ' + to + ', soy Sebastián 👋 Te paso el recordatorio del mes: USD ' + amt +
         ' por ' + svc + ', vence el 10. ¿Lo pasás por transferencia o MP? ¡Gracias!';
     }
 

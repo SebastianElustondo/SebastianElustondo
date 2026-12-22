@@ -42,11 +42,10 @@ FONT_MONO = "'Azeret Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menl
 WINDOWS = {
     "oliva":  {"floor": 7, "col": None, "bg": "#101B33", "glow": "#ffc46b", "ink": "#F2B45C"},
     "nutremis": {"floor": 6, "col": 1, "bg": "#EAF0F6", "glow": "#8fe6dc", "ink": "#0F2D4A"},
-    "pulso":  {"floor": 2, "col": 1, "bg": "#06090a", "glow": "#39ff8f", "ink": "#39ff8f"},
+    "pulso":  {"floor": 2, "col": 4, "bg": "#06090a", "glow": "#39ff8f", "ink": "#39ff8f"},
     "trazo":  {"floor": 5, "col": 3, "bg": "#f7f3e9", "glow": "#ffe3ae", "ink": "#2b2620"},
-    "quovra": {"floor": 4, "col": 0, "bg": "#171310", "glow": "#7fc99a", "ink": "#F1EAE0"},
-    "reachr": {"floor": 3, "col": 2, "bg": "#FAF7F0", "glow": "#cfe6c9", "ink": "#2E6B4B"},
-    "cobro":  {"floor": 2, "col": 4, "bg": "#FAF7F0", "glow": "#f7e2b0", "ink": "#1C1813"},
+    "reachr": {"floor": 4, "col": 0, "bg": "#FAF7F0", "glow": "#cfe6c9", "ink": "#2E6B4B"},
+    "cobro":  {"floor": 3, "col": 2, "bg": "#FAF7F0", "glow": "#f7e2b0", "ink": "#1C1813"},
     # not on the facade: a card-only window for the Apify Actors
     "apify":  {"floor": None, "col": None, "bg": "#142033", "glow": "#8FC6FF", "ink": "#BFE0FF"},
 }
@@ -124,7 +123,7 @@ def defs(gid, p):
 def style(reduced_ok=True):
     css = """
     .glow{animation:breathe 6s ease-in-out infinite}
-    .win-trazo .glow{animation-delay:-1.3s}.win-quovra .glow{animation-delay:-2.7s}
+    .win-trazo .glow{animation-delay:-1.3s}.win-reachr .glow{animation-delay:-2.7s}
     .win-reachr .glow{animation-delay:-4.1s}.win-cobro .glow{animation-delay:-5.2s}
     .star{animation:twinkle 4s ease-in-out infinite}
     .star:nth-child(3n){animation-delay:-1.4s}.star:nth-child(3n+1){animation-delay:-2.6s}

@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="176" viewBox="0 0 520 176" role="img" aria-label="Apify Actors: BCRA credit check on the official API, and a demo-site generator for businesses that have no website yet. 2 Actors published on Apify Store">
   <style>
     .glow{animation:breathe 6s ease-in-out infinite}
-    .win-trazo .glow{animation-delay:-1.3s}.win-quovra .glow{animation-delay:-2.7s}
+    .win-trazo .glow{animation-delay:-1.3s}.win-reachr .glow{animation-delay:-2.7s}
     .win-reachr .glow{animation-delay:-4.1s}.win-cobro .glow{animation-delay:-5.2s}
     .star{animation:twinkle 4s ease-in-out infinite}
     .star:nth-child(3n){animation-delay:-1.4s}.star:nth-child(3n+1){animation-delay:-2.6s}

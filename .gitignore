@@ -1,4 +1,4 @@
 dist/
 .wrangler/
-public/oliva/
 __pycache__/
+.film/

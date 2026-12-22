@@ -9,11 +9,11 @@ import sys, json, pathlib, shutil
 
 ROOT = pathlib.Path(__file__).parent
 SRC = ROOT / "src"
-TOYS = ["oliva", "nutremis", "trazo", "quovra", "reachr", "cobro", "pulso"]  # page order = floors, top down
+TOYS = ["oliva", "nutremis", "trazo", "reachr", "cobro", "pulso"]  # page order = floors, top down
 URL = "https://sebastian.quovra.com/"
 TITLE = "Sebastián Elustondo, software engineer and tech lead in Buenos Aires"
 DESC = ("Software engineer and tech lead in Buenos Aires: Node.js, TypeScript, multi-tenant PostgreSQL, AWS, payments. "
-        "Seven products you can use right on the page, including a 3D restaurant game.")
+        "Six products you can try right on the page, including a full day inside a 3D restaurant game.")
 PERSON = {
     "@context": "https://schema.org", "@type": "ProfilePage", "url": URL,
     "mainEntity": {
@@ -57,7 +57,7 @@ def main():
             f'<meta property="og:type" content="profile">\n<meta property="og:url" content="{URL}">\n'
             f'<meta property="og:title" content="{TITLE}">\n<meta property="og:description" content="{DESC}">\n'
             f'<meta property="og:image" content="{URL}img/og.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
-            '<meta property="og:image:alt" content="A building at night with seven lit windows. The top floor is a restaurant full of people.">\n'
+            '<meta property="og:image:alt" content="A building at night with six lit windows. The top floor is a restaurant full of people.">\n'
             '<meta name="twitter:card" content="summary_large_image">\n<meta name="theme-color" content="#0A0E22">\n'
             f'<script type="application/ld+json">{json.dumps(PERSON, ensure_ascii=False)}</script>\n'
             '<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>'
@@ -76,8 +76,6 @@ def main():
     pub = ROOT / "public"
     if pub.exists():
         shutil.copytree(pub, dist, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".DS_Store"))
-    if not (dist / "oliva" / "index.html").exists():
-        sys.exit("public/oliva is missing: run  sh scripts/oliva.sh  first, or the Oliva window won't open")
     size = (ROOT / "index.html").stat().st_size
     print(f"built index.html ({size/1024:.1f} KB); toys: {[t for t in TOYS if t not in missing]}; missing: {missing}; dist: {sorted(x.name for x in dist.iterdir())}")
 

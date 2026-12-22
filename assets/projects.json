@@ -41,19 +41,6 @@
       "host": "trazoloco.quovra.com"
     },
     {
-      "slug": "quovra",
-      "window": "quovra",
-      "name": "Quovra Platform",
-      "kind": "SaaS · multi-tenant",
-      "line": [
-        "Bookings, reviews, store with stock and payments,",
-        "reports, site builder and classes for local businesses."
-      ],
-      "fact": "tenant isolation in the DB (RLS)",
-      "url": "https://sebastian.quovra.com/#quovra",
-      "host": "handed over in 2026"
-    },
-    {
       "slug": "cobro",
       "window": "cobro",
       "name": "¿Cuánto cobro?",

@@ -2,23 +2,23 @@
   <div class="stage">
     <header class="ol-head">
       <p class="ol-name" aria-hidden="true">Oliva</p>
-      <p class="ol-sub">A restaurant game I'm making. This is the game itself, not a video: open it, pick the hour, fill the room.</p>
+      <p class="ol-sub">A restaurant game I'm making. This is one full day of it, straight out of the game's own renderer. Drag the hour.</p>
     </header>
-    <div class="ol-view" data-phase="shut">
-      <img class="ol-poster" src="/img/oliva-noche.webp" width="1600" height="900" alt="Oliva at night: an isometric restaurant with diners at candlelit tables, three cooks behind the counter, a fountain in the middle and people waiting on the pavement." loading="lazy" decoding="async">
-      <button type="button" class="ol-open"><b>Open the restaurant</b><small>about 2 MB, runs on your graphics card</small></button>
-      <p class="ol-status" role="status"></p>
+    <div class="ol-view">
+      <img class="ol-poster" src="/film/oliva.webp" width="1280" height="720" alt="Oliva at sunset: an isometric restaurant with diners at every table, cooks behind the counter, a fountain in the middle and people waiting on the pavement." loading="lazy" decoding="async">
+      <video class="ol-sun" data-src="/film/oliva-day.mp4" data-small="/film/oliva-day-s.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+      <video class="ol-wet" data-src="/film/oliva-rain.mp4" data-small="/film/oliva-rain-s.mp4" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
     </div>
-    <div class="ol-desk" hidden>
-      <label class="ol-hour"><span>Hour <output class="ol-hh">20:30</output></span>
-        <input type="range" class="ol-range" min="8" max="24" step="0.25" value="20.5"></label>
+    <div class="ol-desk">
+      <label class="ol-hour"><span>Hour <output class="ol-hh">18:00</output></span>
+        <input type="range" class="ol-range" id="ol-range" min="8" max="24" step="0.05" value="18" aria-valuetext="18:00"></label>
       <div class="ol-btns">
-        <button type="button" class="ol-crowd">Send in ten people</button>
+        <button type="button" class="ol-run">Stop the clock</button>
         <button type="button" class="ol-rain" aria-pressed="false">Make it rain</button>
-        <button type="button" class="ol-turn">Turn the building</button>
+        <a class="ol-go" href="https://kosvra.itch.io/oliva-restaurant-game" target="_blank" rel="noopener">Play the game</a>
       </div>
     </div>
-    <p class="ol-play">You only run the weather here. In the full game you run the place: <a href="https://kosvra.itch.io/oliva-restaurant-game" target="_blank" rel="noopener">play it free on itch.io</a> or <a href="https://www.y8.com/games/oliva_restaurant_game" target="_blank" rel="noopener">on Y8</a>.</p>
+    <p class="ol-play">In the game you run the place: the menu, the staff, the furniture. It's free in the browser, on <a href="https://kosvra.itch.io/oliva-restaurant-game" target="_blank" rel="noopener">itch.io</a> and <a href="https://www.y8.com/games/oliva_restaurant_game" target="_blank" rel="noopener">Y8</a>.</p>
   </div>
   <button type="button" class="peek">Show me how it's built</button>
   <aside class="facts" hidden>
@@ -26,8 +26,8 @@
     <p>A restaurant sim in real-time 3D that runs in a browser tab. Customers walk in, sit, order, eat and pay; you decorate, hire, plan the menu and grow the building. It's free to play and it's the project I'm putting my nights into.</p>
     <ul>
       <li>Three.js and plain JavaScript modules, no game engine. The 560-odd models, their textures and every sound are generated in code, so the whole game downloads in a couple of megabytes.</li>
-      <li>The simulation is deterministic and runs apart from the renderer, so more than 650 automated tests run in seconds without opening a window.</li>
-      <li>It picks its own quality level per device. Phones get a lighter pipeline, and what you just opened is the same build.</li>
+      <li>The simulation is deterministic and runs apart from the renderer, so more than 650 automated tests run in seconds without opening a window. The film above comes from the same trick: one exact step of the simulation per frame.</li>
+      <li>It picks its own quality level per device. Phones get a lighter pipeline from the same build.</li>
       <li>Published on itch.io and Y8, with over 5,000 plays on Y8 so far. Each store has its own adapter for ads, saves and audio rules.</li>
     </ul>
     <p><a href="https://kosvra.itch.io/oliva-restaurant-game" target="_blank" rel="noopener">play Oliva on itch.io</a></p>

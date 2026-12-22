@@ -78,7 +78,7 @@
     /* ---- the reminder composes itself ---- */
     function text(card) {
       var to = card.getAttribute('data-to'), amt = card.getAttribute('data-amt'), svc = card.getAttribute('data-svc');
-      return 'Hola ' + to + ', te escribo de Quovra 👋 Te paso el recordatorio del mes: USD ' + amt +
+      return 'Hola ' + to + ', soy Sebastián 👋 Te paso el recordatorio del mes: USD ' + amt +
         ' por ' + svc + ', vence el 10. ¿Lo pasás por transferencia o MP? ¡Gracias!';
     }
 

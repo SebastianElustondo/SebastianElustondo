@@ -1,15 +1,15 @@
-/* OLIVA — the real game, same build as the stores, in a same-origin iframe (public/oliva, see scripts/oliva.sh).
-   Nothing loads until the visitor asks. The iframe takes no pointer events, so it never traps the page scroll;
-   the controls below it drive the game through its own debug API. */
+/* OLIVA — a full day of the real game, filmed frame by frame (scripts/oliva-film.mjs) and played as video,
+   so the page stays light. One second of film is one hour of the day: the slider is the video's clock.
+   Nothing downloads until the window is close to the screen; the rain is a second film, fetched on demand. */
 (function () {
   'use strict';
   var root = document.getElementById('oliva');
   if (!root) return;
   var q = function (s) { return root.querySelector(s); };
-  var view = q('.ol-view'), open = q('.ol-open'), status = q('.ol-status'), desk = q('.ol-desk');
-  var range = q('.ol-range'), hh = q('.ol-hh'), rain = q('.ol-rain');
-  var frame = null, G = null, seen = true, done = false, slow = 0;
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var view = q('.ol-view'), sun = q('.ol-sun'), wet = q('.ol-wet');
+  var range = q('.ol-range'), hh = q('.ol-hh'), run = q('.ol-run'), rain = q('.ol-rain');
+  var OPEN = 8, HOURS = 16, film = sun, near = false, seen = false, held = false, want = null, done = false;
+  if ((navigator.connection && navigator.connection.saveData) || matchMedia('(prefers-reduced-motion: reduce)').matches) held = true;
 
   function finish() {
     if (done) return;
@@ -21,71 +21,73 @@
     m = m % 60;
     return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
   }
-  function pause() { if (G && G.setPausa) G.setPausa('portfolio', !seen || document.hidden); }
-  function fail() {
-    clearTimeout(slow);
-    if (frame) { frame.remove(); frame = null; }
-    G = null;
-    view.setAttribute('data-phase', 'failed');
-    status.textContent = "This browser couldn't open it. The full game is linked below.";
-    finish();
+  function show(hour) {
+    hh.textContent = clock(Math.round(hour * 4) / 4);
+    range.setAttribute('aria-valuetext', hh.textContent);
   }
-  function ready(game) {
-    G = game;
-    clearTimeout(slow);
-    if (G.audio && G.audio.silenciar) G.audio.silenciar('portfolio', true);
-    /* start with the room half full instead of an empty restaurant */
-    try { G.sim.populate(0.6); G.spawnCustomers(4); } catch (e) {}
-    setTimeout(function () {
-      if (!G) return;
-      view.setAttribute('data-phase', 'open');
-      status.textContent = '';
-      desk.hidden = false;
-      if (document.activeElement === document.body) range.focus({ preventScroll: true });
-      pause();
-    }, 700);
-  }
-  open.addEventListener('click', function () {
-    if (frame) return;
-    view.setAttribute('data-phase', 'loading');
-    status.textContent = 'Building every chair, plate and lamp from code. It takes about ten seconds…';
-    frame = document.createElement('iframe');
-    frame.title = 'Oliva, the restaurant, running live';
-    frame.tabIndex = -1;
-    frame.src = '/oliva/?scene=demo&nosave&lang=en&noui&time=' + range.value;
-    frame.addEventListener('load', function () {
-      var tries = 0;
-      (function wait() {
-        if (!frame) return;
-        var g = null;
-        try { g = frame.contentWindow.__GAME__; } catch (e) { return fail(); }
-        if (g && g.ready && g.loop) { Promise.resolve(g.ready).then(function () { ready(g); }, fail); return; }
-        if (tries++ > 240) return fail();
-        setTimeout(wait, 100);
-      })();
+  function at(v) { return Math.min(v - OPEN, HOURS - 0.05); }
+  function load(v) {
+    if (v.src) return;
+    v.src = v.getAttribute(view.clientWidth > 700 ? 'data-src' : 'data-small');
+    v.addEventListener('loadedmetadata', function () { v.currentTime = at(+range.value); });
+    v.addEventListener('canplay', play);
+    v.addEventListener('seeked', function () {
+      if (v === film) { sun.classList.toggle('on', true); wet.classList.toggle('on', v === wet); }
+      if (want !== null && v === film) { var t = want; want = null; v.currentTime = t; }
     });
-    view.insertBefore(frame, open);
-    slow = setTimeout(function () { status.textContent = 'Almost there, seating the guests…'; slow = setTimeout(fail, 50000); }, 10000);
-  });
+  }
+  function play() {
+    run.textContent = held ? 'Let the day run' : 'Stop the clock';
+    if (film.readyState < 2) return;
+    if (held || !seen || document.hidden) film.pause();
+    else if (film.paused) { var p = film.play(); if (p) p.catch(function () { held = true; run.textContent = 'Let the day run'; }); }
+  }
+  /* follow the film with the slider, only while it plays */
+  function follow() {
+    if (film.paused) return;
+    var hour = OPEN + film.currentTime;
+    range.value = hour;
+    show(hour);
+    requestAnimationFrame(follow);
+  }
+  sun.addEventListener('playing', follow);
+  wet.addEventListener('playing', follow);
 
   range.addEventListener('input', function () {
-    hh.textContent = clock(+range.value);
-    range.setAttribute('aria-valuetext', hh.textContent);
-    if (G) G.setTime(+range.value % 24);
+    held = true;
+    load(film);
+    play();
+    show(+range.value);
+    if (film.readyState > 0) { if (film.seeking) want = at(+range.value); else film.currentTime = at(+range.value); }
     finish();
   });
-  q('.ol-crowd').addEventListener('click', function () { if (G) G.spawnCustomers(10); finish(); });
-  q('.ol-turn').addEventListener('click', function () { if (G) G.camera.rotate(1); finish(); });
+  /* the track moves in 3-minute steps so it glides; the keyboard gets half hours */
+  range.addEventListener('keydown', function (e) {
+    var d = { ArrowRight: 0.5, ArrowUp: 0.5, ArrowLeft: -0.5, ArrowDown: -0.5 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    range.value = +range.value + d;
+    range.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  run.addEventListener('click', function () { held = !held; load(film); play(); finish(); });
   rain.addEventListener('click', function () {
-    var on = rain.getAttribute('aria-pressed') !== 'true';
+    var on = rain.getAttribute('aria-pressed') !== 'true', old = film;
     rain.setAttribute('aria-pressed', on ? 'true' : 'false');
     rain.textContent = on ? 'Stop the rain' : 'Make it rain';
-    if (G && G.env && G.env.setWeather) G.env.setWeather(on ? 'rain' : 'clear', still);
+    film = on ? wet : sun;
+    want = null;
+    old.pause();
+    if (film.src) film.currentTime = at(+range.value); else load(film);
+    play();
     finish();
   });
 
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; pause(); }).observe(view);
-  }
-  document.addEventListener('visibilitychange', pause);
+    new IntersectionObserver(function (es) {
+      if (es[es.length - 1].isIntersecting && !near) { near = true; if (!held) load(sun); }
+    }, { rootMargin: '500px 0px' }).observe(view);
+    new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; play(); }, { threshold: 0.25 }).observe(view);
+  } else { seen = true; load(sun); }
+  document.addEventListener('visibilitychange', play);
+  play();
 })();

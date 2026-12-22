@@ -131,7 +131,7 @@ def text(p, theme):
     <text x="64" y="274" font-family="{FONT_BODY}" font-size="15.5" fill="{dim}">{lines}</text>
     <text x="64" y="370" font-family="{FONT_MONO}" font-size="30" font-weight="600" fill="{sign}" letter-spacing="-.5">GMT-3</text>
     <text x="160" y="370" font-family="{FONT_BODY}" font-size="14" fill="{dim}">Buenos Aires · full overlap with US hours</text>
-    <text x="64" y="420" font-family="{FONT_BODY}" font-size="15" fill="{ink}">Seven windows are lit. Each one is a product I built.</text>
+    <text x="64" y="420" font-family="{FONT_BODY}" font-size="15" fill="{ink}">Six windows are lit. Each one is a product I built.</text>
     <text x="64" y="444" font-family="{FONT_BODY}" font-size="15" fill="{dim}">Play them at <tspan fill="{sign}">sebastian.quovra.com</tspan></text>
   </g>"""
 
@@ -139,7 +139,7 @@ def text(p, theme):
 def banner(theme):
     p = PALETTES[theme]
     gid = f"b{theme[0]}"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Sebastián Elustondo. Software engineer, Buenos Aires. A building at night with seven lit windows, one per product. The top floor is a restaurant full of people.">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Sebastián Elustondo. Software engineer, Buenos Aires. A building at night with six lit windows, one per product. The top floor is a restaurant full of people.">
   {style()}{defs(gid, p)}
   <rect width="{W}" height="{H}" fill="url(#{gid}-sky)"/>
   {stars(p, gid)}{moon(p, gid)}
